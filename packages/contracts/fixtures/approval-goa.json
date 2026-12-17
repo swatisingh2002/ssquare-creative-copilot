@@ -1,6 +1,6 @@
 {
- "approval_id": "b056de63-35bf-438e-b73c-c1df4a448b05",
- "run_id": "0ae656ae-cdf5-4e78-ab6a-dd836acb7025",
+ "approval_id": "3866ecaa-d38c-4120-950b-bc59ccf113db",
+ "run_id": "0dced0e3-9037-4dd5-9d15-ef9c9ffd7fda",
  "action_name": "create_project_draft",
  "action_params": {
   "name": "Goa, slowly",
@@ -365,7 +365,7 @@
    "retrieval": {
     "fts": 30,
     "fused": 34,
-    "fts_ms": 8,
+    "fts_ms": 10,
     "vector": 30,
     "vector_ms": 5,
     "embedding_model": "hash-v1-384"
@@ -512,8 +512,8 @@
  "proposal_hash": "b79561e57cf8cfa322e56268614d22ca48e1a7b162ee764f648273807f2ccf42",
  "status": "executed",
  "decision_note": null,
- "expires_at": "2026-12-17T08:28:11.464641+00:00",
- "created_at": "2026-12-17T08:18:11.408400+00:00",
- "decided_at": "2026-12-17T08:18:11.464638+00:00",
- "executed_at": "2026-12-17T08:18:11.508385+00:00"
+ "expires_at": "2026-12-17T08:34:38.221825+00:00",
+ "created_at": "2026-12-17T08:24:38.166367+00:00",
+ "decided_at": "2026-12-17T08:24:38.221822+00:00",
+ "executed_at": "2026-12-17T08:24:38.265591+00:00"
 }
