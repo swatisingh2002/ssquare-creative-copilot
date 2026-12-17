@@ -1,12 +1,12 @@
 {
- "approval_id": "3866ecaa-d38c-4120-950b-bc59ccf113db",
- "run_id": "0dced0e3-9037-4dd5-9d15-ef9c9ffd7fda",
+ "approval_id": "c8f4e5d5-b835-4dc9-9e73-6c910580b163",
+ "run_id": "1fa1e5bf-12fe-4fb3-bda9-cb8f32693414",
  "action_name": "create_project_draft",
  "action_params": {
   "name": "Goa, slowly",
   "slides": [
    {
-    "body": "Good company, salt air and no fixed\u2026",
+    "body": "Good company",
     "index": 1,
     "title": "Goa, slowly",
     "kicker": null,
@@ -52,7 +52,7 @@
    {
     "body": "We stopped whatever we were doing to watch it.",
     "index": 5,
-    "title": "Golden hour, every\u2026",
+    "title": "Golden hour",
     "kicker": null,
     "purpose": "highlight",
     "photo_hint": "Photo for 'golden hour, every evening'",
@@ -72,7 +72,7 @@
     ]
    },
    {
-    "body": "Which place should we go to next? Tell\u2026",
+    "body": "Which place should we go to next?",
     "index": 7,
     "title": "Until next time, Goa",
     "kicker": null,
@@ -122,7 +122,7 @@
     "name": "Goa, slowly",
     "slides": [
      {
-      "body": "Good company, salt air and no fixed\u2026",
+      "body": "Good company",
       "index": 1,
       "title": "Goa, slowly",
       "kicker": null,
@@ -168,7 +168,7 @@
      {
       "body": "We stopped whatever we were doing to watch it.",
       "index": 5,
-      "title": "Golden hour, every\u2026",
+      "title": "Golden hour",
       "kicker": null,
       "purpose": "highlight",
       "photo_hint": "Photo for 'golden hour, every evening'",
@@ -188,7 +188,7 @@
       ]
      },
      {
-      "body": "Which place should we go to next? Tell\u2026",
+      "body": "Which place should we go to next?",
       "index": 7,
       "title": "Until next time, Goa",
       "kicker": null,
@@ -251,7 +251,7 @@
    "title": "Goa, slowly",
    "slides": [
     {
-     "body": "Good company, salt air and no fixed\u2026",
+     "body": "Good company",
      "index": 1,
      "title": "Goa, slowly",
      "kicker": null,
@@ -297,7 +297,7 @@
     {
      "body": "We stopped whatever we were doing to watch it.",
      "index": 5,
-     "title": "Golden hour, every\u2026",
+     "title": "Golden hour",
      "kicker": null,
      "purpose": "highlight",
      "photo_hint": "Photo for 'golden hour, every evening'",
@@ -317,7 +317,7 @@
      ]
     },
     {
-     "body": "Which place should we go to next? Tell\u2026",
+     "body": "Which place should we go to next?",
      "index": 7,
      "title": "Until next time, Goa",
      "kicker": null,
@@ -365,7 +365,7 @@
    "retrieval": {
     "fts": 30,
     "fused": 34,
-    "fts_ms": 10,
+    "fts_ms": 8,
     "vector": 30,
     "vector_ms": 5,
     "embedding_model": "hash-v1-384"
@@ -509,11 +509,11 @@
   }
  },
  "proposal_version": 1,
- "proposal_hash": "b79561e57cf8cfa322e56268614d22ca48e1a7b162ee764f648273807f2ccf42",
+ "proposal_hash": "2d82ec6b97a06b88c5121b8b2e3d85ab0466f2b08aaffcb3bff376b50e58de9b",
  "status": "executed",
  "decision_note": null,
- "expires_at": "2026-12-17T08:34:38.221825+00:00",
- "created_at": "2026-12-17T08:24:38.166367+00:00",
- "decided_at": "2026-12-17T08:24:38.221822+00:00",
- "executed_at": "2026-12-17T08:24:38.265591+00:00"
+ "expires_at": "2026-12-17T08:37:29.893641+00:00",
+ "created_at": "2026-12-17T08:27:29.835193+00:00",
+ "decided_at": "2026-12-17T08:27:29.893639+00:00",
+ "executed_at": "2026-12-17T08:27:29.937812+00:00"
 }

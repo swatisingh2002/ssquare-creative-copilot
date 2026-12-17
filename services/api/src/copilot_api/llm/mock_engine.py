@@ -358,10 +358,20 @@ def design_plan(p: dict[str, Any]) -> dict[str, Any]:
 
 
 def _fit(text: str, limit: int) -> str:
+    """Shorten to the slot limit at a natural boundary: whole clauses first, then whole words. No ellipses,
+    so a shortened line still reads as finished copy."""
     if len(text) <= limit:
         return text
-    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:- ")
-    return cut + "…" if len(cut) < len(text) else cut
+    clauses = re.findall(r"[^,.;:!?]+[,.;:!?]?", text)
+    out = ""
+    for c in clauses:
+        if len((out + c).strip()) > limit:
+            break
+        out += c
+    out = out.strip().rstrip(",;:- ")
+    if len(out) >= max(4, limit // 3):
+        return out
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:- ") if " " in text[:limit] else text[:limit]
 
 
 def carousel_content(p: dict[str, Any]) -> dict[str, Any]:
