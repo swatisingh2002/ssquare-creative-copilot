@@ -60,9 +60,10 @@ Image sizes measured locally: API 437 MB, web 410 MB (uncompressed).
 
 ### Steps
 
-1. **Database.** Create a Neon project (PostgreSQL 16). In the SQL editor run
-   `create extension if not exists vector;`. Copy the **direct** (non-pooled) connection string; the API keeps
-   its own connection pools, and transaction-mode poolers break prepared statements.
+1. **Database.** Create a Neon project (PostgreSQL 16), or use the one this repo is linked to: `neon init`
+   linked it and `.env.local` (git-ignored, never commit it) holds `DATABASE_URL_UNPOOLED`. Use that **direct**
+   (non-pooled) string; the API keeps its own connection pools, and transaction-mode poolers break prepared
+   statements. The first migration creates the `vector` extension itself.
 2. **Repository.** Push this repository to GitHub (private is fine).
 3. **Render.** New → Blueprint → select the repo. Render reads `render.yaml` and asks for the values marked
    `sync: false`:
