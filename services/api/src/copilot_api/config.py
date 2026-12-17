@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     tool_timeout_s: float = 10.0
     max_quality_revisions: int = 2
     allow_registration: bool = True
+    allow_guest_sessions: bool = True
+    guest_ttl_hours: int = Field(default=24, ge=1, le=168)
+    guests_per_hour_per_ip: int = 10
     registrations_per_hour_per_ip: int = 5
 
     # Observability

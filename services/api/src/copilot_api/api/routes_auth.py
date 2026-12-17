@@ -23,15 +23,17 @@ def _client_ip(request: Request) -> str:
             (request.client.host if request.client else "unknown"))
 
 
-async def _start_session(deps: AppDeps, user: User, request: Request, response: Response) -> None:
+async def _start_session(deps: AppDeps, user: User, request: Request, response: Response,
+                         ttl_hours: int | None = None) -> None:
     token = new_token()
+    ttl = min(ttl_hours or deps.settings.session_ttl_hours, deps.settings.session_ttl_hours)
     async with deps.db.transaction() as s:
         s.add(AuthSession(user_id=user.id, token_hash=token_hash(token),
-                          expires_at=utcnow() + timedelta(hours=deps.settings.session_ttl_hours),
+                          expires_at=utcnow() + timedelta(hours=ttl),
                           user_agent=(request.headers.get("user-agent") or "")[:200]))
         await audit(s, user_id=user.id, action="auth.login", outcome="success")
     response.set_cookie(SESSION_COOKIE, token, httponly=True, secure=deps.settings.cookie_secure, samesite="lax",
-                        max_age=deps.settings.session_ttl_hours * 3600, path="/")
+                        max_age=ttl * 3600, path="/")
 
 
 @router.post("/auth/register", response_model=UserOut, status_code=201)
@@ -52,6 +54,22 @@ async def register(body: RegisterIn, request: Request, response: Response, deps:
         u.studio_user_id = f"usr_{u.id.hex[:16]}"
         await audit(s, user_id=u.id, action="auth.register", outcome="success")
     await _start_session(deps, u, request, response)
+    return u
+
+
+@router.post("/auth/guest", response_model=UserOut, status_code=201)
+async def guest(request: Request, response: Response, deps: AppDeps = Depends(get_deps)):
+    """Start a private demo session with a throwaway account (deleted after GUEST_TTL_HOURS)."""
+    from ..services.guests import create_guest, purge_expired_guests
+
+    if not deps.settings.allow_guest_sessions:
+        raise HTTPException(403, {"code": "guests_closed", "message": "Guest sessions are turned off here."})
+    ok, _ = deps.limiter.check(f"guest:{_client_ip(request)}", deps.settings.guests_per_hour_per_ip, 3600)
+    if not ok:
+        raise HTTPException(429, {"code": "rate_limited", "message": "Too many guest sessions from this address."})
+    await purge_expired_guests(deps, getattr(deps.runner, "checkpointer", None))
+    u = await create_guest(deps)
+    await _start_session(deps, u, request, response, ttl_hours=deps.settings.guest_ttl_hours)
     return u
 
 

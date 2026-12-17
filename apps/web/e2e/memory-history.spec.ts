@@ -42,3 +42,11 @@ test("signed-out users are sent to login", async ({ page }) => {
   await page.goto("/approvals");
   await expect(page).toHaveURL(/\/login\?next=%2Fapprovals/);
 });
+
+test("guest session starts a private workspace", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Try it as a guest" }).click();
+  await expect(page).toHaveURL(/\/copilot/);
+  await page.goto("/history");
+  await expect(page.getByText("No history yet")).toBeVisible();
+});

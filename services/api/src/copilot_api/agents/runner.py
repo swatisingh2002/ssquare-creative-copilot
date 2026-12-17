@@ -46,6 +46,7 @@ def _user_safe_error(e: BaseException) -> str:
 
 class WorkflowRunner:
     def __init__(self, deps, checkpointer) -> None:
+        self.checkpointer = checkpointer
         self.deps = deps
         self.graph = build_graph(checkpointer)
         self.tasks: dict[UUID, asyncio.Task] = {}

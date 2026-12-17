@@ -32,6 +32,17 @@ function LoginForm() {
       setBusy(false);
     }
   }
+  async function guest() {
+    setBusy(true);
+    setErr(null);
+    try {
+      await api("/auth/guest", { method: "POST" });
+      router.replace("/copilot");
+    } catch (e2) {
+      setErr(e2 instanceof ApiError ? e2.message : "Could not start a guest session.");
+      setBusy(false);
+    }
+  }
   return (
     <div className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-md">
@@ -48,9 +59,11 @@ function LoginForm() {
           <Button type="submit" variant="primary" className="w-full" disabled={busy}>{mode === "login" ? "Sign in" : "Create account"}</Button>
         </form>
         <div className="mt-4 rounded-xl border border-line bg-surface p-4 text-sm">
-          <div className="font-medium">Demo account</div>
-          <div className="text-muted">demo@ssquare.studio · copilot-demo-2026</div>
-          <Button size="sm" className="mt-2" onClick={() => { setMode("login"); setEmail("demo@ssquare.studio"); setPassword("copilot-demo-2026"); }}>Use demo account</Button>
+          <div className="font-medium">Just looking?</div>
+          <div className="text-muted">Start a private guest session. Your conversations and drafts are yours alone and are deleted after 24 hours.</div>
+          <Button size="sm" variant="primary" className="mt-2" disabled={busy} onClick={guest}>Try it as a guest</Button>
+          <div className="mt-3 border-t border-line pt-3 text-muted">Shared demo account: demo@ssquare.studio · copilot-demo-2026</div>
+          <Button size="sm" className="mt-2" onClick={() => { setMode("login"); setEmail("demo@ssquare.studio"); setPassword("copilot-demo-2026"); }}>Fill in demo account</Button>
         </div>
         <button className="mt-4 text-sm text-accent" onClick={() => setMode(mode === "login" ? "register" : "login")}>
           {mode === "login" ? "New here? Create an account" : "Have an account? Sign in"}

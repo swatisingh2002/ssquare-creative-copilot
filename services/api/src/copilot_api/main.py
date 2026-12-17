@@ -55,6 +55,9 @@ def create_app(settings: Settings | None = None, deps: AppDeps | None = None) ->
             async with d.db.transaction() as s:
                 stats = await index_catalogue(s, d.embedder)
             log.info("catalogue indexed", extra={"stats": stats.__dict__})
+        from .services.guests import purge_expired_guests
+
+        await purge_expired_guests(d, checkpointer)
         recovered = await d.runner.recover_after_restart()
         if recovered:
             log.warning("marked interrupted runs as failed", extra={"count": recovered})

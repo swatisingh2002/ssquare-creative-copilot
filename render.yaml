@@ -1,0 +1,45 @@
+# Render Blueprint: the API and the web app as two Docker web services.
+# PostgreSQL + pgvector is external (Neon free plan or any managed Postgres 15+ with pgvector);
+# paste its *direct* (non-pooled) connection string into DATABASE_URL when Render asks.
+# See docs/deployment.md. Values marked sync: false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: ssquare-copilot-api
+    runtime: docker
+    plan: free
+    dockerfilePath: services/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false            # e.g. ["https://ssquare-copilot-web.onrender.com"]
+      - key: LLM_PROVIDER
+        value: mock            # switching to openai spends money: needs OPENAI_API_KEY and an explicit decision
+      - key: EMBEDDING_PROVIDER
+        value: hash
+      - key: SSQUARE_ADAPTER
+        value: mock
+      - key: SEED_DEMO_USERS
+        value: "true"
+      - key: DEMO_USER_PASSWORD
+        sync: false
+      - key: ALLOW_REGISTRATION
+        value: "false"         # public demo: demo accounts only
+  - type: web
+    name: ssquare-copilot-web
+    runtime: docker
+    plan: free
+    dockerfilePath: apps/web/Dockerfile
+    dockerContext: .
+    healthCheckPath: /login
+    envVars:
+      - key: API_INTERNAL_URL
+        sync: false            # the API service's https URL, e.g. https://ssquare-copilot-api.onrender.com

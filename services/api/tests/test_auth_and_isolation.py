@@ -89,3 +89,26 @@ async def test_user_isolation_across_every_resource():
         # user A still sees everything
         assert len((await a.get("/api/v1/memories")).json()) == 1
         assert (await a.get(f"/api/v1/projects/{project_id}")).status_code == 200
+
+
+async def test_guest_sessions_are_private_and_expire(client: httpx.AsyncClient):
+    from datetime import timedelta
+
+    from copilot_api.db.models import User
+    from copilot_api.services.guests import purge_expired_guests
+    from sqlalchemy import update
+
+    r = await client.post("/api/v1/auth/guest")
+    assert r.status_code == 201 and r.json()["is_demo"]
+    cid = (await client.post("/api/v1/conversations", json={})).json()["id"]
+    transport = httpx.ASGITransport(app=client.app)  # type: ignore[attr-defined]
+    async with httpx.AsyncClient(transport=transport, base_url="http://test", headers=CSRF) as other:
+        assert (await other.post("/api/v1/auth/guest")).status_code == 201
+        assert (await other.get("/api/v1/conversations")).json() == []
+        assert (await other.get(f"/api/v1/conversations/{cid}")).status_code == 404
+    deps = client.deps  # type: ignore[attr-defined]
+    async with deps.db.transaction() as s:
+        await s.execute(update(User).where(User.email.like("guest-%"))
+                        .values(created_at=User.created_at - timedelta(hours=25)))
+    assert await purge_expired_guests(deps) == 2
+    assert (await client.get("/api/v1/me")).status_code == 401
