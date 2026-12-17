@@ -1,6 +1,6 @@
 # Evaluation report: baseline
 
-Generated 2026-12-17T08:25:53Z from commit `994d1e6`, dataset version `2026-12-17.1`, in 15.3 s.
+Generated 2026-12-17T08:28:45Z from commit `9d3f466`, dataset version `2026-12-17.1`, in 14.7 s.
 
 Model provider: **mock** (`mock-deterministic-v1`). Embeddings: `hash-v1-384`. Adapter: `mock`. Python 3.13.18.
 
@@ -31,10 +31,10 @@ Each query goes through the Brief Agent first, so this is the retrieval the work
 
 | Config | Recall@5 | Capped recall@5 | Recall@5 (ideal only) | MRR | NDCG@5 | Hit@1 | Selected template is a good fit | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| hybrid | 0.748 | 0.76 | 0.967 | 0.877 | 0.822 | 0.833 | 0.833 | 6.7 | 13.8 |
-| hybrid_no_rerank | 0.779 | 0.792 | 0.867 | 0.872 | 0.8 | 0.833 | 0.833 | 6.6 | 8.2 |
-| keyword | 0.764 | 0.777 | 0.967 | 0.848 | 0.799 | 0.8 | 0.8 | 3.9 | 5.0 |
-| vector | 0.759 | 0.771 | 0.933 | 0.874 | 0.81 | 0.833 | 0.833 | 3.7 | 4.6 |
+| hybrid | 0.748 | 0.76 | 0.967 | 0.877 | 0.822 | 0.833 | 0.833 | 6.6 | 15.2 |
+| hybrid_no_rerank | 0.779 | 0.792 | 0.867 | 0.872 | 0.8 | 0.833 | 0.833 | 6.4 | 7.7 |
+| keyword | 0.764 | 0.777 | 0.967 | 0.848 | 0.799 | 0.8 | 0.8 | 3.6 | 4.4 |
+| vector | 0.759 | 0.771 | 0.933 | 0.874 | 0.81 | 0.833 | 0.833 | 3.4 | 4.1 |
 
 Queries with no good-fit template in the hybrid top 3:
 
@@ -49,10 +49,10 @@ Each query goes through the Brief Agent first, so this is the retrieval the work
 
 | Config | Recall@5 | Capped recall@5 | Recall@5 (ideal only) | MRR | NDCG@5 | Hit@1 | Selected template is a good fit | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| hybrid | 0.65 | 0.663 | 0.9 | 0.9 | 0.788 | 0.9 | 0.9 | 6.6 | 7.7 |
-| hybrid_no_rerank | 0.683 | 0.697 | 0.85 | 0.9 | 0.81 | 0.9 | 0.9 | 6.6 | 8.0 |
-| keyword | 0.65 | 0.663 | 0.9 | 0.833 | 0.741 | 0.8 | 0.8 | 4.0 | 4.4 |
-| vector | 0.65 | 0.663 | 0.9 | 0.85 | 0.743 | 0.8 | 0.8 | 3.6 | 4.2 |
+| hybrid | 0.65 | 0.663 | 0.9 | 0.9 | 0.788 | 0.9 | 0.9 | 6.3 | 6.8 |
+| hybrid_no_rerank | 0.683 | 0.697 | 0.85 | 0.9 | 0.81 | 0.9 | 0.9 | 6.3 | 7.5 |
+| keyword | 0.65 | 0.663 | 0.9 | 0.833 | 0.741 | 0.8 | 0.8 | 3.8 | 4.4 |
+| vector | 0.65 | 0.663 | 0.9 | 0.85 | 0.743 | 0.8 | 0.8 | 3.5 | 3.7 |
 
 Queries with no good-fit template in the hybrid top 3:
 
@@ -136,13 +136,13 @@ Misses:
   "quality_passed_at_proposal": 1.0,
   "content_revisions_mean": 0.0,
   "llm_calls_needing_retry": 0,
-  "time_to_first_event_ms_p50": 20,
-  "time_to_first_event_ms_p95": 24,
-  "request_to_approval_pause_ms_p50": 150.1,
-  "request_to_approval_pause_ms_p95": 190.0,
+  "time_to_first_event_ms_p50": 19,
+  "time_to_first_event_ms_p95": 22,
+  "request_to_approval_pause_ms_p50": 139.7,
+  "request_to_approval_pause_ms_p95": 148.7,
   "tokens_per_run_mean": {
-    "input": 3182,
-    "output": 856
+    "input": 3181,
+    "output": 855
   },
   "projected_cost_per_run_usd": {
     "model": "gpt-4.1-mini",
