@@ -60,7 +60,7 @@ zero cross-user leaks.
 | safety checks passed | 1.00 | 1.00 |
 | robustness recovered | 1.00 | 1.00 |
 
-Workflow baseline: time to first event p50 19 ms, request to approval pause p50 141 ms (mock model, local
+Workflow baseline: time to first event p50 about 20 ms, request to approval pause p50 about 150 ms (mock model, local
 PostgreSQL), about 3,200 input and 860 output tokens per run (mock estimates at 4 characters per token),
 projecting about $0.0026 per run on `gpt-4.1-mini`. A live model will be much slower; these latencies measure
 the orchestration overhead only.
