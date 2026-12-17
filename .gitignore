@@ -18,3 +18,4 @@ test-results/
 dist/
 *.egg-info/
 evals/reports/tmp/
+*.tsbuildinfo

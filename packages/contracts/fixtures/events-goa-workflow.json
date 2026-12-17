@@ -1,32 +1,32 @@
 [
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:1",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:1",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 1,
   "type": "workflow_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:54.986300+00:00",
+  "ts": "2026-12-17T07:58:04.952831+00:00",
   "data": {}
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:2",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:2",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 2,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.000637+00:00",
+  "ts": "2026-12-17T07:58:04.966183+00:00",
   "data": {
    "node": "classify",
    "agent": "Orchestrator"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:3",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:3",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 3,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.010383+00:00",
+  "ts": "2026-12-17T07:58:04.975678+00:00",
   "data": {
    "node": "classify",
    "agent": "Orchestrator",
@@ -35,24 +35,24 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:4",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:4",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 4,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.016223+00:00",
+  "ts": "2026-12-17T07:58:04.981818+00:00",
   "data": {
    "node": "brief",
    "agent": "Brief Agent"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:5",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:5",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 5,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.022505+00:00",
+  "ts": "2026-12-17T07:58:04.988274+00:00",
   "data": {
    "node": "brief",
    "agent": "Brief Agent",
@@ -90,24 +90,24 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:6",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:6",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 6,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.028414+00:00",
+  "ts": "2026-12-17T07:58:04.994145+00:00",
   "data": {
    "node": "retrieve",
    "agent": "Template RAG Agent"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:7",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:7",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 7,
   "type": "tool_requested",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.031508+00:00",
+  "ts": "2026-12-17T07:58:04.996673+00:00",
   "data": {
    "why": "Search the ssquare template catalogue.",
    "node": "retrieve",
@@ -115,12 +115,12 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:8",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:8",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 8,
   "type": "tool_requested",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.058874+00:00",
+  "ts": "2026-12-17T07:58:05.021900+00:00",
   "data": {
    "why": "You mentioned your photos, so I looked up their metadata to place them.",
    "node": "retrieve",
@@ -128,12 +128,12 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:9",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:9",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 9,
   "type": "tool_completed",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.070304+00:00",
+  "ts": "2026-12-17T07:58:05.031391+00:00",
   "data": {
    "ok": true,
    "node": "retrieve",
@@ -143,12 +143,12 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:10",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:10",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 10,
   "type": "tool_completed",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.072565+00:00",
+  "ts": "2026-12-17T07:58:05.033670+00:00",
   "data": {
    "ok": true,
    "node": "retrieve",
@@ -157,12 +157,12 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:11",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:11",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 11,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.079030+00:00",
+  "ts": "2026-12-17T07:58:05.039719+00:00",
   "data": {
    "node": "retrieve",
    "agent": "Template RAG Agent",
@@ -323,36 +323,36 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:12",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:12",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 12,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.087365+00:00",
+  "ts": "2026-12-17T07:58:05.047040+00:00",
   "data": {
    "node": "content",
    "agent": "Content Agent"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:13",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:13",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 13,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.090276+00:00",
+  "ts": "2026-12-17T07:58:05.050508+00:00",
   "data": {
    "node": "design",
    "agent": "Design Agent"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:14",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:14",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 14,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.095526+00:00",
+  "ts": "2026-12-17T07:58:05.056465+00:00",
   "data": {
    "node": "content",
    "agent": "Content Agent",
@@ -453,12 +453,12 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:15",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:15",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 15,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.098014+00:00",
+  "ts": "2026-12-17T07:58:05.059626+00:00",
   "data": {
    "node": "design",
    "agent": "Design Agent",
@@ -509,24 +509,24 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:16",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:16",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 16,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.104392+00:00",
+  "ts": "2026-12-17T07:58:05.064996+00:00",
   "data": {
    "node": "quality",
    "agent": "Quality Agent"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:17",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:17",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 17,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.110325+00:00",
+  "ts": "2026-12-17T07:58:05.071107+00:00",
   "data": {
    "node": "quality",
    "agent": "Quality Agent",
@@ -556,24 +556,24 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:18",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:18",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 18,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.116617+00:00",
+  "ts": "2026-12-17T07:58:05.077022+00:00",
   "data": {
    "node": "propose",
    "agent": "Orchestrator"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:19",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:19",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 19,
   "type": "approval_required",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.125953+00:00",
+  "ts": "2026-12-17T07:58:05.093276+00:00",
   "data": {
    "summary": "Create a 7-page draft 'Goa, slowly' from 'Indian travel journal' in the mock ssquare studio",
    "proposal": {
@@ -996,54 +996,54 @@
      "selected_template_id": "tpl_india_travel_journal"
     }
    },
-   "expires_at": "2026-12-17T08:24:55.120098+00:00",
-   "approval_id": "8b7f74ce-fed0-4d3e-85d7-c9e97e69042f",
+   "expires_at": "2026-12-17T08:28:05.081346+00:00",
+   "approval_id": "8e5cff83-3198-4224-9c49-427b4ce6fd84",
    "proposal_version": 1
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:20",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:20",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 20,
   "type": "workflow_paused",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.139302+00:00",
+  "ts": "2026-12-17T07:58:05.108562+00:00",
   "data": {
    "reason": "approval",
-   "approval_id": "8b7f74ce-fed0-4d3e-85d7-c9e97e69042f",
+   "approval_id": "8e5cff83-3198-4224-9c49-427b4ce6fd84",
    "proposal_version": 1
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:21",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:21",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 21,
   "type": "workflow_resumed",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.181643+00:00",
+  "ts": "2026-12-17T07:58:05.163322+00:00",
   "data": {
    "retry": false
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:22",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:22",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 22,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.192708+00:00",
+  "ts": "2026-12-17T07:58:05.176464+00:00",
   "data": {
    "node": "execute",
    "agent": "ssquare integration"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:23",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:23",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 23,
   "type": "tool_requested",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.197328+00:00",
+  "ts": "2026-12-17T07:58:05.180407+00:00",
   "data": {
    "why": "You approved this proposal.",
    "node": "execute",
@@ -1051,12 +1051,12 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:24",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:24",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 24,
   "type": "tool_completed",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.218847+00:00",
+  "ts": "2026-12-17T07:58:05.205368+00:00",
   "data": {
    "ok": true,
    "node": "execute",
@@ -1067,26 +1067,26 @@
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:25",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:25",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 25,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.223584+00:00",
+  "ts": "2026-12-17T07:58:05.210899+00:00",
   "data": {
    "node": "handoff",
    "agent": "Orchestrator"
   }
  },
  {
-  "id": "68082e22-8365-4a0f-a589-1607e5791541:26",
-  "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:26",
+  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
   "seq": 26,
   "type": "workflow_completed",
   "v": 1,
-  "ts": "2026-12-17T07:54:55.233867+00:00",
+  "ts": "2026-12-17T07:58:05.222562+00:00",
   "data": {
-   "answer": "Draft created in the mock ssquare studio (demo adapter, not the real studio): \"Goa, slowly\", 7 pages. Project reference: mock_prj_9b9f6b9c49698f39 (revision 1). Open path: /app/carousel/mock_prj_9b9f6b9c49698f39.",
+   "answer": "Draft created in the mock ssquare studio (demo adapter, not the real studio): \"Goa, slowly\", 7 pages. Project reference: mock_prj_cb03c90bfcd2caab (revision 1). Open path: /app/carousel/mock_prj_cb03c90bfcd2caab.",
    "result": {
     "name": "Goa, slowly",
     "adapter": "MockSSquareAdapter",
@@ -1184,8 +1184,8 @@
     },
     "revision": 1,
     "page_count": 7,
-    "project_id": "mock_prj_9b9f6b9c49698f39",
-    "open_url_path": "/app/carousel/mock_prj_9b9f6b9c49698f39",
+    "project_id": "mock_prj_cb03c90bfcd2caab",
+    "open_url_path": "/app/carousel/mock_prj_cb03c90bfcd2caab",
     "proposal_version": 1,
     "memory_suggestions": [
      {
