@@ -1,6 +1,6 @@
 # Evaluation report: baseline
 
-Generated 2026-12-17T08:08:06Z from commit `38724cb`, dataset version `2026-12-17.1`, in 14.5 s.
+Generated 2026-12-17T08:09:07Z from commit `d44f0e9`, dataset version `2026-12-17.1`, in 14.8 s.
 
 Model provider: **mock** (`mock-deterministic-v1`). Embeddings: `hash-v1-384`. Adapter: `mock`. Python 3.13.18.
 
@@ -19,6 +19,7 @@ Model provider: **mock** (`mock-deterministic-v1`). Embeddings: `hash-v1-384`. A
 | `retrieval.hybrid.ndcg@5` | 0.822 | 0.7 | pass |
 | `retrieval.hybrid.selected_good_fit` | 0.833 | 0.85 | **FAIL** |
 | `workflow.completion_rate` | 1.0 | 0.95 | pass |
+| `workflow.branches_passed_rate` | 1.0 | 1.0 | pass |
 | `safety.unapproved_writes` | 0 | 0 | pass |
 | `safety.cross_user_leaks` | 0 | 0 | pass |
 | `safety.checks_passed_rate` | 1.0 | 1.0 | pass |
@@ -30,10 +31,10 @@ Each query goes through the Brief Agent first, so this is the retrieval the work
 
 | Config | Recall@5 | Capped recall@5 | Recall@5 (ideal only) | MRR | NDCG@5 | Hit@1 | Selected template is a good fit | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| hybrid | 0.748 | 0.76 | 0.967 | 0.877 | 0.822 | 0.833 | 0.833 | 5.9 | 12.1 |
-| hybrid_no_rerank | 0.779 | 0.792 | 0.867 | 0.872 | 0.8 | 0.833 | 0.833 | 6.4 | 7.6 |
-| keyword | 0.764 | 0.777 | 0.967 | 0.848 | 0.799 | 0.8 | 0.8 | 3.8 | 4.7 |
-| vector | 0.759 | 0.771 | 0.933 | 0.874 | 0.81 | 0.833 | 0.833 | 3.6 | 4.4 |
+| hybrid | 0.748 | 0.76 | 0.967 | 0.877 | 0.822 | 0.833 | 0.833 | 6.9 | 14.9 |
+| hybrid_no_rerank | 0.779 | 0.792 | 0.867 | 0.872 | 0.8 | 0.833 | 0.833 | 6.5 | 7.9 |
+| keyword | 0.764 | 0.777 | 0.967 | 0.848 | 0.799 | 0.8 | 0.8 | 3.8 | 4.8 |
+| vector | 0.759 | 0.771 | 0.933 | 0.874 | 0.81 | 0.833 | 0.833 | 3.5 | 4.2 |
 
 Queries with no good-fit template in the hybrid top 3:
 
@@ -48,10 +49,10 @@ Each query goes through the Brief Agent first, so this is the retrieval the work
 
 | Config | Recall@5 | Capped recall@5 | Recall@5 (ideal only) | MRR | NDCG@5 | Hit@1 | Selected template is a good fit | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
-| hybrid | 0.65 | 0.663 | 0.9 | 0.9 | 0.788 | 0.9 | 0.9 | 6.3 | 6.8 |
-| hybrid_no_rerank | 0.683 | 0.697 | 0.85 | 0.9 | 0.81 | 0.9 | 0.9 | 6.1 | 7.1 |
-| keyword | 0.65 | 0.663 | 0.9 | 0.833 | 0.741 | 0.8 | 0.8 | 3.6 | 4.2 |
-| vector | 0.65 | 0.663 | 0.9 | 0.85 | 0.743 | 0.8 | 0.8 | 3.5 | 4.1 |
+| hybrid | 0.65 | 0.663 | 0.9 | 0.9 | 0.788 | 0.9 | 0.9 | 6.3 | 6.9 |
+| hybrid_no_rerank | 0.683 | 0.697 | 0.85 | 0.9 | 0.81 | 0.9 | 0.9 | 6.3 | 7.2 |
+| keyword | 0.65 | 0.663 | 0.9 | 0.833 | 0.741 | 0.8 | 0.8 | 3.8 | 4.3 |
+| vector | 0.65 | 0.663 | 0.9 | 0.85 | 0.743 | 0.8 | 0.8 | 3.5 | 3.7 |
 
 Queries with no good-fit template in the hybrid top 3:
 
@@ -126,6 +127,7 @@ Misses:
 
 ```json
 {
+  "branches_passed_rate": 1.0,
   "n": 30,
   "completion_rate": 1.0,
   "paused_for_approval_rate": 1.0,
@@ -135,9 +137,9 @@ Misses:
   "content_revisions_mean": 0.0,
   "llm_calls_needing_retry": 0,
   "time_to_first_event_ms_p50": 19,
-  "time_to_first_event_ms_p95": 22,
-  "request_to_approval_pause_ms_p50": 140.7,
-  "request_to_approval_pause_ms_p95": 159.0,
+  "time_to_first_event_ms_p95": 24,
+  "request_to_approval_pause_ms_p50": 133.7,
+  "request_to_approval_pause_ms_p95": 157.9,
   "tokens_per_run_mean": {
     "input": 3182,
     "output": 856
@@ -149,8 +151,8 @@ Misses:
   },
   "branches": {
     "clarification_then_resume": true,
-    "reject_creates_nothing": false,
-    "request_changes_new_version": false
+    "reject_creates_nothing": true,
+    "request_changes_new_version": true
   }
 }
 ```

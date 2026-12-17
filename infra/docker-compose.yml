@@ -1,0 +1,71 @@
+# Local, production-shaped stack: PostgreSQL + pgvector, the API and the web app.
+#   docker compose -f infra/docker-compose.yml up --build
+# Optional tracing UI (Jaeger, OTLP on 4318):
+#   docker compose -f infra/docker-compose.yml --profile observability up --build
+# Every value here is a local-only default. Real deployments take secrets from the platform's secret store.
+name: ssquare-copilot
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: copilot
+      POSTGRES_DB: copilot
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot -d copilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  api:
+    image: ssquare-copilot-api:local
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development  # local compose runs over plain HTTP; production requires secure cookies
+      DATABASE_URL: postgresql+psycopg://copilot:copilot@db:5432/copilot
+      SESSION_SECRET: local-compose-only-secret-change-me-0000000000
+      COOKIE_SECURE: "false"
+      CORS_ORIGINS: '["http://localhost:3000"]'
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hash}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SSQUARE_ADAPTER: mock
+      SEED_DEMO_USERS: "true"
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-copilot-demo-2026}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  web:
+    image: ssquare-copilot-web:local
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  jaeger:
+    profiles: ["observability"]
+    image: jaegertracing/jaeger:2.5.0
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
+
+volumes:
+  db-data:

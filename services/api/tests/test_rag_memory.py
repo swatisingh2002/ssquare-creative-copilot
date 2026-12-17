@@ -113,3 +113,11 @@ async def test_expired_memories_are_purged(client):
     async with client.deps.db.transaction() as s:  # type: ignore[attr-defined]
         await s.execute(update(UserMemory).values(expires_at=utcnow() - timedelta(days=1)))
     assert (await client.get("/api/v1/memories")).json() == []
+
+
+def test_otlp_traces_url():
+    from copilot_api.observability.tracing import traces_url
+
+    assert traces_url("http://jaeger:4318") == "http://jaeger:4318/v1/traces"
+    assert traces_url("https://api.smith.langchain.com/otel/") == "https://api.smith.langchain.com/otel/v1/traces"
+    assert traces_url("http://x:4318/v1/traces") == "http://x:4318/v1/traces"

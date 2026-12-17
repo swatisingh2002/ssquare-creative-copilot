@@ -22,6 +22,13 @@ _tracer = trace.get_tracer("ssquare.copilot")
 memory_exporter: InMemorySpanExporter | None = None
 
 
+def traces_url(endpoint: str) -> str:
+    """OTEL_EXPORTER_OTLP_ENDPOINT is a base URL (OTel spec): append the signal path, as the SDK does when it
+    reads the variable itself. A full .../v1/traces URL is accepted unchanged."""
+    base = endpoint.rstrip("/")
+    return base if base.endswith("/v1/traces") else base + "/v1/traces"
+
+
 def configure_tracing(service_name: str, otlp_endpoint: str | None, console: bool, in_memory: bool = False,
                       headers: dict[str, str] | None = None) -> None:
     global memory_exporter
@@ -29,7 +36,8 @@ def configure_tracing(service_name: str, otlp_endpoint: str | None, console: boo
     if otlp_endpoint:
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 
-        provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=otlp_endpoint, headers=headers)))
+        provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=traces_url(otlp_endpoint),
+                                                                        headers=headers)))
     if console:
         provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
     if in_memory:

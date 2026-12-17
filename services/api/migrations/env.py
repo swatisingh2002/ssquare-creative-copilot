@@ -37,6 +37,9 @@ def _do_run(connection) -> None:
     context.configure(connection=connection, target_metadata=target_metadata, include_object=include_object,
                       compare_type=True)
     with context.begin_transaction():
+        # Two API replicas starting together must not migrate concurrently: serialise on an advisory lock
+        # that is released when this transaction ends.
+        connection.exec_driver_sql("SELECT pg_advisory_xact_lock(7270017)")
         context.run_migrations()
 
 

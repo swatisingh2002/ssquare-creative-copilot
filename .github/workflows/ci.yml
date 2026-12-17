@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Deterministic providers only: CI never calls a paid API.
+  LLM_PROVIDER: mock
+  EMBEDDING_PROVIDER: hash
+  SSQUARE_ADAPTER: mock
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: copilot
+          POSTGRES_PASSWORD: copilot
+          POSTGRES_DB: copilot_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U copilot" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Create databases
+        run: |
+          for db in copilot_eval; do
+            PGPASSWORD=copilot psql -h localhost -U copilot -d copilot_test -c "create database $db"
+          done
+          for db in copilot_test copilot_eval; do
+            PGPASSWORD=copilot psql -h localhost -U copilot -d $db -c "create extension if not exists vector"
+          done
+      - name: Tests (pytest)
+        run: uv run pytest -q
+      - name: Migrations match models
+        working-directory: services/api
+        env:
+          DATABASE_URL: postgresql+psycopg://copilot:copilot@localhost:5432/copilot_test
+        run: uv run alembic check
+      - name: Evaluation suites
+        run: uv run python -m evals.run_evals --out ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: evals/reports/ci.*
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r typecheck
+      - run: pnpm test:web
+      - run: pnpm build:web
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, web]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: copilot
+          POSTGRES_PASSWORD: copilot
+          POSTGRES_DB: copilot_e2e
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U copilot" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --frozen
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: PGPASSWORD=copilot psql -h localhost -U copilot -d copilot_e2e -c "create extension if not exists vector"
+      - run: pnpm build:web
+      - name: Playwright (system Chrome on the runner)
+        run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/api/Dockerfile -t ssquare-copilot-api:ci .
+      - run: docker build -f apps/web/Dockerfile -t ssquare-copilot-web:ci .

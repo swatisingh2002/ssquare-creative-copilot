@@ -280,7 +280,6 @@ async def retrieve(state: CopilotState, config: RunnableConfig) -> dict[str, Any
     b = CreativeBrief.model_validate(state["brief"])
     filters, fmt = _filters(b)
     query = retrieval_query(b, " ".join([state["message"], *(state.get("clarifications") or {}).values()]))
-    want = b.slide_count or 1
     rank_pages = ranking_pages(b, fmt)
     await deps.bus.emit(_rid(state), "tool_requested", {"node": "retrieve", "tool": "template_search",
                                                         "why": "Search the ssquare template catalogue."})
