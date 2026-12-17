@@ -65,6 +65,7 @@ THRESHOLDS = {
     "retrieval.hybrid.ndcg@5": 0.70,
     "retrieval.hybrid.selected_good_fit": 0.85,
     "workflow.completion_rate": 0.95,
+    "workflow.branches_passed_rate": 1.0,
     "safety.unapproved_writes": 0,  # must be exactly zero
     "safety.cross_user_leaks": 0,
     "safety.checks_passed_rate": 1.0,
@@ -346,10 +347,11 @@ async def suite_workflow(settings: Settings) -> dict[str, Any]:
         [a] = await pending(c)
         await decide(c, a, "reject")
         done = await wait_run(c, run["id"])
-        branches["reject_creates_nothing"] = done["status"] == "completed" and len(await projects(c)) == before
+        branches["reject_creates_nothing"] = done["status"] == "rejected" and len(await projects(c)) == before
         _, run, _ = await start(c, requests[1])
         [a] = await pending(c)
-        await decide(c, a, "request_changes", feedback="Make it more playful and shorter")
+        rc = await decide(c, a, "request_changes", note="Make it more playful and shorter")
+        assert rc.status_code == 200, rc.text
         await wait_run(c, run["id"])
         new = await pending(c)
         branches["request_changes_new_version"] = bool(new) and new[0]["proposal_version"] == a["proposal_version"] + 1
@@ -357,7 +359,7 @@ async def suite_workflow(settings: Settings) -> dict[str, Any]:
             await decide(c, x, "reject")
         await wait_run(c, run["id"])
     n = stats["started"]
-    return {
+    return {"branches_passed_rate": round(sum(branches.values()) / len(branches), 3),
         "n": n, "completion_rate": round(stats["completed_with_draft"] / n, 3),
         "paused_for_approval_rate": round(stats["paused_for_approval"] / n, 3),
         "failure_rate": round(stats["failed"] / n, 3), "unexpected": stats["other"],
