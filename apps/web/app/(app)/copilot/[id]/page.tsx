@@ -85,7 +85,7 @@ export default function Workspace() {
           {messages.map((m) => (
             <li key={m.id} className={cx("max-w-[92%] rounded-2xl px-4 py-3 text-[14px] leading-relaxed",
               m.role === "user" ? "ml-auto bg-ink text-white" : "border border-line bg-surface")}>
-              <div className="whitespace-pre-wrap">{m.content}</div>
+              <div className="whitespace-pre-wrap [overflow-wrap:anywhere]">{m.content}</div>
             </li>
           ))}
         </ol>

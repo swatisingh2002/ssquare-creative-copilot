@@ -23,6 +23,10 @@ flowchart LR
   A -. OTLP .-> J[Jaeger / LangSmith]
 ```
 
+| Proposal waiting for approval | Draft created, with cited template recommendations |
+|---|---|
+| ![Approval](docs/images/approval.png) | ![Handoff](docs/images/handoff.png) |
+
 ## What it does
 
 1. **Understands the request.** The Brief Agent extracts a typed `CreativeBrief` (format, slide count,
