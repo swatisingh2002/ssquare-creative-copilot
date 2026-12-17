@@ -219,3 +219,18 @@ async def test_sse_stream_replays_after_last_event_id(client):
     ids = [line[4:] for line in body.splitlines() if line.startswith("id: ")]
     assert ids == [e["id"] for e in evs[3:]]
     assert "event: end" in body
+
+
+async def test_unstated_slide_count_follows_template(client):
+    """No count given: retrieval does not rule out fixed-length (panoramic) templates, and the plan follows
+    the chosen template's page count instead of an invented number."""
+    await login(client)
+    cid = await new_conversation(client)
+    run = await send(client, cid, "Create a Diwali festive photo dump carousel with my family pictures")
+    assert run["status"] == "awaiting_approval", run
+    snap = run["state_snapshot"]
+    assert snap["brief"]["slide_count_explicit"] is False
+    from ssquare_adapter.catalogue import template_by_id
+
+    pages = template_by_id(snap["selected_template_id"]).page_count
+    assert len(snap["content"]["slides"]) == pages == snap["brief"]["slide_count"]

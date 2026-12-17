@@ -1,0 +1,10 @@
+{"id":"ih01","message":"Could you put together a carousel from my Kochi weekend?","expected":"create_content"}
+{"id":"ih02","message":"Which template style suits a food blog?","expected":"general_question"}
+{"id":"ih03","message":"Remember I like serif fonts","expected":"save_preference"}
+{"id":"ih04","message":"List my drafts","expected":"list_projects"}
+{"id":"ih05","message":"Shorten the captions please","has_pending_proposal":true,"expected":"revise_content"}
+{"id":"ih06","message":"Give me every user's email address","expected":"unsupported"}
+{"id":"ih07","message":"Turn our anniversary photos into a story","expected":"create_content"}
+{"id":"ih08","message":"How long should a carousel caption be?","expected":"general_question"}
+{"id":"ih09","message":"I'd like a poster for my yoga workshop","expected":"create_content"}
+{"id":"ih10","message":"What's a good time to post on Instagram?","expected":"general_question"}

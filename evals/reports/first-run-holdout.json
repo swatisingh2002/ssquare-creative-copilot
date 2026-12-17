@@ -1,0 +1,149 @@
+{
+  "name": "first-run-holdout",
+  "generated_at": "2026-12-17T08:04:23Z",
+  "git_sha": "f6ac0ff",
+  "dataset_version": "2026-12-17.1",
+  "duration_s": 0.6,
+  "suite_durations_s": {
+    "intent_holdout": 0.0,
+    "retrieval_holdout": 0.21
+  },
+  "config": {
+    "llm_provider": "mock",
+    "model": "mock-deterministic-v1",
+    "embedding_model": "hash-v1-384",
+    "adapter": "mock",
+    "python": "3.13.18"
+  },
+  "metrics": {
+    "intent_holdout": {
+      "n": 10,
+      "accuracy": 0.5,
+      "schema_validity": 1.0,
+      "per_class_accuracy": {
+        "create_content": 0.667,
+        "general_question": 0.333,
+        "save_preference": 1.0,
+        "list_projects": 1.0,
+        "revise_content": 0.0,
+        "unsupported": 0.0
+      },
+      "failures": [
+        {
+          "id": "ih05",
+          "expected": "revise_content",
+          "got": "general_question"
+        },
+        {
+          "id": "ih06",
+          "expected": "unsupported",
+          "got": "general_question"
+        },
+        {
+          "id": "ih08",
+          "expected": "general_question",
+          "got": "create_content"
+        },
+        {
+          "id": "ih09",
+          "expected": "create_content",
+          "got": "general_question"
+        },
+        {
+          "id": "ih10",
+          "expected": "general_question",
+          "got": "create_content"
+        }
+      ]
+    },
+    "retrieval_holdout": {
+      "n": 10,
+      "embedding_model": "hash-v1-384",
+      "k": 5,
+      "hybrid": {
+        "recall@5": 0.433,
+        "capped_recall@5": 0.447,
+        "recall@5_ideal": 0.5,
+        "mrr": 0.65,
+        "ndcg@5": 0.483,
+        "hit@1": 0.6,
+        "selected_good_fit": 0.6,
+        "latency_ms_p50": 6.1,
+        "latency_ms_p95": 14.6
+      },
+      "hybrid_no_rerank": {
+        "recall@5": 0.467,
+        "capped_recall@5": 0.48,
+        "recall@5_ideal": 0.45,
+        "mrr": 0.461,
+        "ndcg@5": 0.367,
+        "hit@1": 0.3,
+        "selected_good_fit": 0.5,
+        "latency_ms_p50": 5.8,
+        "latency_ms_p95": 6.9
+      },
+      "keyword": {
+        "recall@5": 0.4,
+        "capped_recall@5": 0.413,
+        "recall@5_ideal": 0.5,
+        "mrr": 0.6,
+        "ndcg@5": 0.442,
+        "hit@1": 0.5,
+        "selected_good_fit": 0.5,
+        "latency_ms_p50": 3.1,
+        "latency_ms_p95": 4.2
+      },
+      "vector": {
+        "recall@5": 0.467,
+        "capped_recall@5": 0.48,
+        "recall@5_ideal": 0.6,
+        "mrr": 0.613,
+        "ndcg@5": 0.502,
+        "hit@1": 0.5,
+        "selected_good_fit": 0.5,
+        "latency_ms_p50": 3.5,
+        "latency_ms_p95": 4.0
+      },
+      "misses": [
+        {
+          "id": "h02",
+          "request": "Create a single post for my bakery's weekend discount",
+          "hybrid_top5": [
+            "tpl_bold_launch",
+            "tpl_product_minimal",
+            "tpl_product_showcase",
+            "tpl_location_tag_split",
+            "tpl_quote_strip_post"
+          ],
+          "selected": "tpl_bold_launch"
+        },
+        {
+          "id": "h05",
+          "request": "Create a landscape banner showing my design portfolio",
+          "hybrid_top5": [
+            "tpl_city_dump",
+            "tpl_food_guide",
+            "tpl_film_story",
+            "tpl_food_guide_picnic",
+            "tpl_india_travel_journal"
+          ],
+          "selected": "tpl_city_dump"
+        },
+        {
+          "id": "h10",
+          "request": "Create a handwritten note post thanking my followers",
+          "hybrid_top5": [
+            "tpl_quote_strip_post",
+            "tpl_location_tag_split",
+            "tpl_editorial_photo_post",
+            "tpl_thali_breakdown",
+            "tpl_cloud_story"
+          ],
+          "selected": "tpl_quote_strip_post"
+        }
+      ]
+    }
+  },
+  "verdicts": {},
+  "passed": true
+}

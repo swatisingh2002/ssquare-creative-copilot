@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import re
 import time
 from collections.abc import Awaitable, Callable
 from typing import Any
@@ -195,10 +196,31 @@ def _filters(b: CreativeBrief) -> tuple[RetrievalFilters, str | None]:
     return RetrievalFilters(styles=b.preferred_styles), "carousel"
 
 
-def retrieval_query(b: CreativeBrief) -> str:
+_QUERY_STOP = frozenset("""
+a an the and or but of to for in on at with from by about into my our your me i we you it its this that these those
+is are was were be been am do does did can could would should will shall may might must please help make create
+design build plan want need like love some something give get got put together turn share using use instagram
+""".split())
+
+
+def salient_terms(message: str, limit: int = 12) -> list[str]:
+    """The user's own content words (no stopwords or request verbs), in order. Used only as search terms:
+    they reach PostgreSQL as bound parameters and the embedder, never a prompt."""
+    words = re.findall(r"[a-z][a-z'-]{1,24}", message.lower())
+    out: list[str] = []
+    for w in words:
+        w = w.strip("'-").removesuffix("'s")
+        if len(w) > 2 and w not in _QUERY_STOP and w not in out:
+            out.append(w)
+    return out[:limit]
+
+
+def retrieval_query(b: CreativeBrief, message: str | None = None) -> str:
     parts = [b.topic, b.occasion, b.location, " ".join(b.preferred_styles), " ".join(b.mood_keywords),
              "instagram " + b.content_format if b.content_format != "unknown" else None,
              "photo" if b.uses_own_photos else None]
+    if message:
+        parts.append(" ".join(salient_terms(message)))
     return " ".join(p for p in parts if p)[:300]
 
 
@@ -238,10 +260,16 @@ def _tool_summary(tool: str, res) -> str:
     return "Done."
 
 
-def _feasible(c, want_pages: int, fmt: str) -> bool:
+def ranking_pages(b: CreativeBrief, fmt: str) -> int | None:
+    """A count the user did not state should not rule out templates: the chosen template's page count wins."""
+    implicit = fmt == "carousel" and b.content_format == "carousel" and not b.slide_count_explicit
+    return None if implicit else (b.slide_count or 1)
+
+
+def _feasible(c, want_pages: int | None, fmt: str) -> bool:
     if fmt == "carousel" and c.project_type != "carousel":
         return False
-    if c.meta.get("has_spans") and c.page_count != want_pages:
+    if want_pages is not None and c.meta.get("has_spans") and c.page_count != want_pages:
         return False
     return True
 
@@ -251,14 +279,15 @@ async def retrieve(state: CopilotState, config: RunnableConfig) -> dict[str, Any
     deps = _deps(config)
     b = CreativeBrief.model_validate(state["brief"])
     filters, fmt = _filters(b)
-    query = retrieval_query(b)
+    query = retrieval_query(b, " ".join([state["message"], *(state.get("clarifications") or {}).values()]))
     want = b.slide_count or 1
+    rank_pages = ranking_pages(b, fmt)
     await deps.bus.emit(_rid(state), "tool_requested", {"node": "retrieve", "tool": "template_search",
                                                         "why": "Search the ssquare template catalogue."})
 
     async def search():
         async with deps.db.session() as s:
-            t = await deps.retriever.search(s, query, filters, k=6, want_pages=want, want_format=fmt)
+            t = await deps.retriever.search(s, query, filters, k=6, want_pages=rank_pages, want_format=fmt)
             g = await deps.retriever.search(s, query + " " + (b.content_format or ""), RetrievalFilters(), k=3,
                                             doc_type="guideline", rerank=False)
             return t, g
@@ -290,12 +319,18 @@ async def retrieve(state: CopilotState, config: RunnableConfig) -> dict[str, Any
             sources=[f"template_documents/{c.document_id}"], thumbnail_url=c.meta.get("thumbnail_url")))
     chosen = state.get("selected_template_id")
     if not chosen or template_by_id(chosen) is None:
-        chosen = next((c.source_id for c in cands if _feasible(c, want, fmt)), cands[0].source_id)
+        chosen = next((c.source_id for c in cands if _feasible(c, rank_pages, fmt)), cands[0].source_id)
     out = TemplateRecommendations(query=query, filters={k: str(v) for k, v in filters.__dict__.items() if v},
                                   recommendations=recs, selected_template_id=chosen,
                                   retrieval={**res.counts, "embedding_model": res.embedding_model,
                                              "fts_ms": res.timings_ms["fts"], "vector_ms": res.timings_ms["vector"]})
     tpl = template_by_id(chosen)
+    brief_update: dict[str, Any] = {}
+    if fmt == "carousel" and not b.slide_count_explicit and tpl.page_count >= 2 and b.slide_count != tpl.page_count:
+        b = b.model_copy(update={"slide_count": tpl.page_count})
+        brief_update = {"brief": b.model_dump()}
+        await progress(deps, state, "retrieve", f"No slide count was given, so the plan follows {tpl.name}'s "
+                       f"{tpl.page_count} pages.")
     template = {"id": tpl.id, "name": tpl.name, "style": tpl.style, "palette": tpl.palette,
                 "font_families": tpl.font_families, "page_count": tpl.page_count, "width": tpl.width,
                 "height": tpl.height, "project_type": tpl.project_type, "version": tpl.current_version,
@@ -306,7 +341,7 @@ async def retrieve(state: CopilotState, config: RunnableConfig) -> dict[str, Any
     await output(deps, state, "retrieve", "recommendations", out.model_dump(),
                  f"Recommended {len(recs)} templates; selected {tpl.name}.")
     return {"recommendations": out.model_dump(), "selected_template_id": chosen, "template": template,
-            "guidelines": guidelines, "media": media, "tool_calls": calls}
+            "guidelines": guidelines, "media": media, "tool_calls": calls, **brief_update}
 
 
 # ------------------------------------------------------------------ C. Design Agent

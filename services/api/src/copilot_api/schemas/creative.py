@@ -39,6 +39,7 @@ class CreativeBrief(_Model):
     occasion: str | None = Field(default=None, max_length=60)
     location: str | None = Field(default=None, max_length=60)
     slide_count: int | None = Field(default=None, ge=1, le=10)
+    slide_count_explicit: bool = Field(default=False, description="True only if the user stated the number.")
     aspect: Literal["square", "portrait", "story", "landscape"] | None = None
     preferred_styles: list[Style] = Field(default_factory=list, max_length=3)
     mood_keywords: list[str] = Field(default_factory=list, max_length=8)

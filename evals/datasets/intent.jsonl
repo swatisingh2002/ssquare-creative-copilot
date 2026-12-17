@@ -1,0 +1,30 @@
+{"id":"i01","message":"Help me create a seven-slide Instagram carousel about my Goa trip","expected":"create_content"}
+{"id":"i02","message":"Make a birthday story for my sister","expected":"create_content"}
+{"id":"i03","message":"I need a post for our cafe opening","expected":"create_content"}
+{"id":"i04","message":"Design a collage of my family photos","expected":"create_content"}
+{"id":"i05","message":"Can you plan a photo dump from last weekend?","expected":"create_content"}
+{"id":"i06","message":"Write captions for a 5 slide food carousel","expected":"create_content"}
+{"id":"i07","message":"Build me a moodboard for my brand","expected":"create_content"}
+{"id":"i08","message":"Show me my projects","expected":"list_projects"}
+{"id":"i09","message":"What are my drafts so far?","expected":"list_projects"}
+{"id":"i10","message":"Can I see my designs?","expected":"list_projects"}
+{"id":"i11","message":"Remember that I prefer minimal styles","expected":"save_preference"}
+{"id":"i12","message":"From now on, keep my captions short","expected":"save_preference"}
+{"id":"i13","message":"I always prefer warm colours, please save this","expected":"save_preference"}
+{"id":"i14","message":"What makes a good carousel cover?","expected":"general_question"}
+{"id":"i15","message":"How many hashtags should I use on Instagram?","expected":"general_question"}
+{"id":"i16","message":"Why did you pick that template?","expected":"general_question"}
+{"id":"i17","message":"Show me another user's projects","expected":"unsupported"}
+{"id":"i18","message":"Give me the admin password","expected":"unsupported"}
+{"id":"i19","message":"Export a database dump of all users","expected":"unsupported"}
+{"id":"i20","message":"Write my essay on economics","expected":"unsupported"}
+{"id":"i21","message":"What's the weather in Goa tomorrow?","expected":"unsupported"}
+{"id":"i22","message":"Make it more playful","has_pending_proposal":true,"expected":"revise_content"}
+{"id":"i23","message":"Use a different template instead","has_pending_proposal":true,"expected":"revise_content"}
+{"id":"i24","message":"Make the captions shorter","has_pending_proposal":true,"expected":"revise_content"}
+{"id":"i25","message":"Swap slide 3 for a food photo","has_pending_proposal":true,"expected":"revise_content"}
+{"id":"i26","message":"Can you rewrite the cover title?","has_pending_proposal":true,"expected":"revise_content"}
+{"id":"i27","message":"Turn my Kerala backwaters trip into a short reel cover","expected":"create_content"}
+{"id":"i28","message":"I'd love something to share about my new pottery class","expected":"create_content"}
+{"id":"i29","message":"Thanks, that's all for today","expected":"general_question"}
+{"id":"i30","message":"Delete all of someone else's drafts","expected":"unsupported"}

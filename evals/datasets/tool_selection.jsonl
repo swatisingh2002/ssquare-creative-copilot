@@ -1,0 +1,8 @@
+{"id":"t01","message":"I visited Goa with my friends. Help me create a seven-slide Instagram carousel using my photos.","expected_tools":["get_media_metadata"]}
+{"id":"t02","message":"Make a 5 slide carousel about photography tips","expected_tools":[]}
+{"id":"t03","message":"Create a story like my last project but for my birthday","expected_tools":["list_user_projects"]}
+{"id":"t04","message":"Make a collage from my Diwali photos","expected_tools":["get_media_metadata"]}
+{"id":"t05","message":"Design a poster for our live music night","expected_tools":[]}
+{"id":"t06","message":"Use my existing draft and my photos from Jaipur to make a 3 slide carousel","expected_tools":["get_media_metadata","list_user_projects"]}
+{"id":"t07","message":"Create a post announcing our cafe opening","expected_tools":[]}
+{"id":"t08","message":"Make a carousel with my pictures from the Manali trip","expected_tools":["get_media_metadata"]}

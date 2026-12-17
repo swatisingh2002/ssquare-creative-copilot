@@ -24,9 +24,10 @@ PROMPTS: dict[str, Prompt] = {p.task: p for p in [
            "Classify the user's request for a creative copilot that plans Instagram posts, carousels, stories "
            "and collages in ssquare studio. Intents: create_content, revise_content, list_projects, "
            "general_question, save_preference, unsupported. " + SAFETY),
-    Prompt("extract_brief", "brief.v3",
+    Prompt("extract_brief", "brief.v4",
            "Extract a creative brief. Only record what the user said or what saved preferences supply; list "
            "every assumption you make. Mark content_format and topic as essential missing info when absent. "
+           "Set slide_count_explicit only when the user stated how many slides they want. "
            + SAFETY),
     Prompt("explain_templates", "rag-explain.v2",
            "Explain in one short sentence per reason why each retrieved template fits the brief, citing only "

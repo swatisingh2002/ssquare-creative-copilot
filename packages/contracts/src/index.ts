@@ -48,6 +48,7 @@ export const CreativeBrief = z.object({
   occasion: z.string().nullable(),
   location: z.string().nullable(),
   slide_count: z.number().int().min(1).max(10).nullable(),
+  slide_count_explicit: z.boolean().default(false),
   aspect: z.enum(["square", "portrait", "story", "landscape"]).nullable(),
   preferred_styles: z.array(Style),
   mood_keywords: z.array(z.string()),

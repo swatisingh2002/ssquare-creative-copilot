@@ -1,0 +1,30 @@
+{"id":"r01","request":"I visited Goa with my friends. Help me create a seven-slide Instagram carousel using my photos. I want a relaxed travel-diary aesthetic.","relevant":{"tpl_travel_diary":3,"tpl_india_travel_journal":2,"tpl_swipe_torn_getaway":2,"tpl_photo_story_carousel":2,"tpl_swipe_travel_panorama":2,"tpl_city_dump":1,"tpl_place_dump_manali":1,"tpl_swipe_torn_hills":1}}
+{"id":"r02","request":"Make a carousel of everything I ate at Bangalore cafes this weekend","relevant":{"tpl_food_guide":3,"tpl_food_guide_picnic":2,"tpl_thali_breakdown":1}}
+{"id":"r03","request":"Create a Diwali festive photo dump carousel with my family pictures","relevant":{"tpl_swipe_torn_festive":3,"tpl_swipe_photo_dump":1,"tpl_india_travel_journal":1}}
+{"id":"r04","request":"Design an Instagram story for my birthday party tonight","relevant":{"tpl_night_out":3,"tpl_weekend_story":1,"tpl_cloud_story":1}}
+{"id":"r05","request":"Make a post announcing our cafe's grand opening offer","relevant":{"tpl_indian_business":3,"tpl_promo_offer":2,"tpl_small_biz_announcement":2,"tpl_bold_launch":1}}
+{"id":"r06","request":"I need a collage of memories with my friends from college","relevant":{"tpl_friends_collage":3,"tpl_photo_dump":2,"tpl_family_collage":1,"tpl_trip_collage":1}}
+{"id":"r07","request":"Plan a 4-slide carousel of phone photography tips for my followers","relevant":{"tpl_photo_tips":3}}
+{"id":"r08","request":"Create a carousel about my trip to Manali and the mountains, with place names on each photo","relevant":{"tpl_place_dump_manali":3,"tpl_swipe_torn_hills":2,"tpl_city_dump":2,"tpl_swipe_travel_panorama":1,"tpl_travel_diary":1}}
+{"id":"r09","request":"Make a post to share a customer review we got","relevant":{"tpl_testimonial":3}}
+{"id":"r10","request":"Design a save the date wedding announcement post","relevant":{"tpl_wedding_announcement":3,"tpl_anniversary":1}}
+{"id":"r11","request":"I want a moody cinematic carousel of my night photos from the city and a concert","relevant":{"tpl_swipe_torn_city":3,"tpl_film_story":3,"tpl_city_dump":1}}
+{"id":"r12","request":"Make a monthly recap carousel of my November photo dump","relevant":{"tpl_swipe_monthly_recap":3,"tpl_swipe_photo_dump":2,"tpl_swipe_party_recap":1}}
+{"id":"r13","request":"Create a sunset story from my beach evening","relevant":{"tpl_sunset_story":3,"tpl_cloud_story":1,"tpl_weekend_story":1}}
+{"id":"r14","request":"Design a poster for a live music event at our venue on Friday night","relevant":{"tpl_event_night":3,"tpl_modern_event_poster":2,"tpl_night_out":1}}
+{"id":"r15","request":"Make a post announcing our new ceramics product line with prices","relevant":{"tpl_product_showcase":3,"tpl_product_minimal":2,"tpl_bold_launch":2}}
+{"id":"r16","request":"Create a carousel recap of my friend's birthday party","relevant":{"tpl_swipe_party_recap":3,"tpl_main_character_date":1}}
+{"id":"r17","request":"I want a scrapbook style carousel of my hill trip with torn paper edges","relevant":{"tpl_swipe_torn_hills":3,"tpl_india_travel_journal":2,"tpl_swipe_photo_dump":1,"tpl_swipe_torn_getaway":2}}
+{"id":"r18","request":"Help me make an elegant about me introduction post with my portrait","relevant":{"tpl_personal_intro":3,"tpl_magazine_cover":1}}
+{"id":"r19","request":"Make a quote post with a golden hour photo","relevant":{"tpl_golden_quote":3,"tpl_quote_strip_post":2}}
+{"id":"r20","request":"Create a collage of our Holi festival photos","relevant":{"tpl_festival_collage":3,"tpl_swipe_torn_festive":1,"tpl_cultural_event":1}}
+{"id":"r21","request":"Plan a date night carousel with cute stickers, main character energy","relevant":{"tpl_main_character_date":3,"tpl_main_character_grid":1,"tpl_movie_night_story":1}}
+{"id":"r22","request":"Design a bold typography poster with no photo for our open studio day","relevant":{"tpl_colour_block":3,"tpl_oversized_headline":2,"tpl_type_poster":2}}
+{"id":"r23","request":"Make a post about our home thali menu, showing each dish","relevant":{"tpl_thali_breakdown":3,"tpl_regional_food":3,"tpl_food_guide":1}}
+{"id":"r24","request":"Create a movie night story for Instagram with popcorn and ticket stickers","relevant":{"tpl_movie_night_story":3}}
+{"id":"r25","request":"I want a travel scrapbook post from my weekend trip","relevant":{"tpl_travel_scrapbook":3,"tpl_journal_page":2,"tpl_trip_collage":1}}
+{"id":"r26","request":"Make a 5-slide editorial photo story carousel of my heritage walk in old Delhi","relevant":{"tpl_photo_story_carousel":3,"tpl_travel_diary":2,"tpl_city_dump":1,"tpl_film_story":1}}
+{"id":"r27","request":"Create a moodboard collage of colours and textures for my new brand","relevant":{"tpl_moodboard":3,"tpl_swipe_monthly_recap":1}}
+{"id":"r28","request":"Make a picnic food carousel of what we ate on Sunday","relevant":{"tpl_food_guide_picnic":3,"tpl_food_guide":2}}
+{"id":"r29","request":"Design a kite festival community event poster","relevant":{"tpl_cultural_event":3,"tpl_modern_event_poster":2}}
+{"id":"r30","request":"Create a seamless swipe panorama carousel from my Rajasthan travel journal","relevant":{"tpl_swipe_travel_panorama":3,"tpl_india_travel_journal":2,"tpl_swipe_photo_dump":1,"tpl_travel_diary":1}}

@@ -18,8 +18,8 @@ KNOWN_PLACES = ["goa", "manali", "kerala", "jaipur", "mumbai", "delhi", "udaipur
                 "kolkata", "paris", "bali", "london", "tokyo", "dubai", "singapore", "goa's"]
 OCCASIONS: list[tuple[str, tuple[str, ...]]] = [
     ("birthday", ("birthday", "bday")),
-    ("wedding", ("wedding", "save the date", "engagement", "shaadi")),
     ("anniversary", ("anniversary",)),
+    ("wedding", ("wedding", "save the date", "engagement", "shaadi")),
     ("festival", ("diwali", "holi", "festival", "festive", "eid", "christmas", "navratri", "pongal", "onam")),
     ("product launch", ("launch", "product", "sale", "offer", "discount", "shop", "business", "café opening",
                         "cafe opening", "new menu", "brand")),
@@ -103,9 +103,26 @@ def _format(text: str, has_count: bool) -> str:
         return "story"
     if re.search(r"\bcollage\b", t):
         return "collage"
-    if re.search(r"\b(post|poster|flyer|greeting|card|announcement|invite|invitation)\b", t):
+    if re.search(r"\b(post|poster|flyer|banner|cover|greeting|card|announcement|invite|invitation)\b", t):
         return "post"
     return "unknown"
+
+
+_STOP = frozenset("""a an the and or but of to for in on at with from by about into my our your me i we you it its this
+that these those is are was were be been am do does did can could would should will please help make create design build
+plan want need like love some something give get got put together turn share using use instagram nice good new one
+""".split())
+_FORMAT_WORDS = frozenset("carousel carousels slide slides post posts story stories collage reel poster single "
+                          "photo photos pictures pics".split()) | frozenset(WORD_NUMS)
+
+
+def _content_words(text: str) -> list[str]:
+    out: list[str] = []
+    for w in re.findall(r"[a-z][a-z'-]{1,24}", text.lower()):
+        w = w.strip("'-").removesuffix("'s")
+        if len(w) > 2 and w not in _STOP and not w.isdigit() and w not in out and not re.fullmatch(r"\d+-slide", w):
+            out.append(w)
+    return out
 
 
 def _location(text: str) -> str | None:
@@ -118,8 +135,14 @@ def _location(text: str) -> str | None:
     return m.group(1) if m else None
 
 
+NAMED_FESTIVALS = ("diwali", "holi", "eid", "christmas", "navratri", "pongal", "onam", "lohri", "durga puja", "ganesh")
+
+
 def _occasion(text: str) -> str | None:
     low = text.lower()
+    for f in NAMED_FESTIVALS:  # keep the specific name: "Diwali" says more than "festival"
+        if re.search(rf"\b{f}\b", low):
+            return f.title()
     for name, words in OCCASIONS:
         if any(re.search(rf"\b{re.escape(w)}\b", low) for w in words):
             return name
@@ -138,11 +161,14 @@ def classify_intent(p: dict[str, Any]) -> dict[str, Any]:
         return {"intent": "list_projects", "confidence": 0.9, "reason": "You asked to see your projects."}
     if pending and re.search(r"\b(change|instead|make it|more|less|swap|different|shorter|longer|rewrite|use)\b", t):
         return {"intent": "revise_content", "confidence": 0.8, "reason": "You asked to change the current plan."}
-    if re.search(r"\b(create|make|design|build|plan|help me (create|make|design|with)|want|need|carousel|post|"
-                 r"story|collage|slides?|caption|photo dump)\b", t):
-        return {"intent": "create_content", "confidence": 0.9, "reason": "You described something to create."}
     if re.search(r"\b(write my essay|code|stock|medical|legal advice|weather)\b", t):
         return {"intent": "unsupported", "confidence": 0.7, "reason": "That is outside creative planning."}
+    asks_question = bool(re.match(r"^(what|what's|how|why|which|when|where|is|are|should|does|do)\b", t))
+    if asks_question and not re.search(r"\b(create|make|design|build|plan|put together)\b", t):
+        return {"intent": "general_question", "confidence": 0.7, "reason": "This looks like a question."}
+    if re.search(r"\b(create|make|design|build|plan|turn|put together|share|help me (create|make|design|with)|want|"
+                 r"need|i'd like|carousel|post|poster|flyer|reel|story|collage|slides?|caption|photo dump)\b", t):
+        return {"intent": "create_content", "confidence": 0.9, "reason": "You described something to create."}
     return {"intent": "general_question", "confidence": 0.6, "reason": "This looks like a question."}
 
 
@@ -191,9 +217,10 @@ def extract_brief(p: dict[str, Any]) -> dict[str, Any]:
         count = max(3, count - 2)
     if fmt in ("post", "story"):
         count = 1
+    explicit = bool(_num(text)) or bool(prev.get("slide_count_explicit"))
     if fmt == "carousel" and not count:
         count = 5
-        assumptions.append("No slide count given, so I planned 5 slides.")
+        assumptions.append("No slide count given, so I'll follow the chosen template's page count.")
     topic_bits = [b for b in [location and f"{location}", occasion if occasion not in (None, "travel") else
                               ("trip" if location else None), companions] if b]
     topic = " ".join(topic_bits) if topic_bits else prev.get("topic")
@@ -202,6 +229,9 @@ def extract_brief(p: dict[str, Any]) -> dict[str, Any]:
         topic = m.group(1).strip() if m else None
     if not topic and answers.get("topic"):
         topic = answers["topic"][:120]
+    if not topic:
+        words = [w for w in _content_words(msg) if w not in _FORMAT_WORDS][:5]
+        topic = " ".join(words)[:120] if len(words) >= 2 else None
     missing = []
     if fmt == "unknown":
         missing.append({"field": "content_format", "essential": True,
@@ -209,7 +239,7 @@ def extract_brief(p: dict[str, Any]) -> dict[str, Any]:
     if not topic and not occasion:
         missing.append({"field": "topic", "essential": True,
                         "question": "What is it about? For example a trip, a birthday or a product."})
-    uses_photos = bool(re.search(r"\b(my|our) (own )?(photos|pictures|pics|images|shots)\b", low)) or \
+    uses_photos = bool(re.search(r"\b(my|our)( [\w'-]+){0,3} (photos|pictures|pics|images|shots|photo dump)\b", low)) or \
         bool(prev.get("uses_own_photos"))
     if fmt == "carousel" and not uses_photos:
         missing.append({"field": "photos", "essential": False,
@@ -234,6 +264,7 @@ def extract_brief(p: dict[str, Any]) -> dict[str, Any]:
         "goal": goal[:300], "content_format": fmt, "platform": "instagram" if "instagram" in low or fmt != "unknown"
         else "generic", "topic": topic, "occasion": occasion, "location": location,
         "slide_count": count if fmt != "unknown" else None, "aspect": aspect,
+        "slide_count_explicit": explicit and fmt == "carousel",
         "preferred_styles": list(dict.fromkeys(styles))[:3], "mood_keywords": moods[:8], "tone": tone,
         "audience": "friends and followers" if occasion not in ("product launch", "event") else "customers",
         "colours": colours[:5], "uses_own_photos": uses_photos, "must_include": must,
@@ -342,6 +373,8 @@ def carousel_content(p: dict[str, Any]) -> dict[str, Any]:
         return per_slide[min(i, len(per_slide)) - 1]
     loc = brief.get("location")
     occ = brief.get("occasion") or "generic"
+    if occ.lower() in NAMED_FESTIVALS:
+        occ = "festival"
     beats = BEATS.get(occ) or BEATS["travel" if loc else "generic"]
     topic = brief.get("topic") or "this story"
     change = (p.get("change_request") or "").lower()

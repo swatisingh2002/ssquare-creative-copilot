@@ -1,6 +1,6 @@
 {
- "approval_id": "8e5cff83-3198-4224-9c49-427b4ce6fd84",
- "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+ "approval_id": "737b8488-0e8c-4599-ad17-85cff58c0483",
+ "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
  "action_name": "create_project_draft",
  "action_params": {
   "name": "Goa, slowly",
@@ -113,6 +113,7 @@
     "minimal",
     "handmade"
    ],
+   "slide_count_explicit": true,
    "personalised_from_memory": []
   },
   "action": {
@@ -357,23 +358,23 @@
   },
   "version": 1,
   "recommendations": {
-   "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo",
+   "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo visited goa friends seven-slide carousel photos relaxed travel-diary aesthetic",
    "filters": {
     "styles": "['minimal', 'handmade']"
    },
    "retrieval": {
     "fts": 30,
     "fused": 34,
-    "fts_ms": 8,
+    "fts_ms": 9,
     "vector": 30,
-    "vector_ms": 6,
+    "vector_ms": 4,
     "embedding_model": "hash-v1-384"
    },
    "recommendations": [
     {
      "name": "Indian travel journal",
      "rank": 1,
-     "score": 0.05158,
+     "score": 0.05244,
      "style": "handmade",
      "caveats": [
       "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -396,7 +397,7 @@
     {
      "name": "Travel diary carousel",
      "rank": 2,
-     "score": 0.04672,
+     "score": 0.04745,
      "style": "editorial",
      "caveats": [
       "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -404,7 +405,7 @@
      "reasons": [
       "A 3-page carousel, so it is built for swiping.",
       "Made for trip recap.",
-      "Its description mentions carousel, photo, travel."
+      "Its description mentions carousel, diary, photo."
      ],
      "sources": [
       "template_documents/a5b4a191-4a31-4e6a-b23d-a488ca0c012b"
@@ -418,7 +419,7 @@
     {
      "name": "Place-name dump carousel",
      "rank": 3,
-     "score": 0.04643,
+     "score": 0.04621,
      "style": "editorial",
      "caveats": [
       "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -440,7 +441,7 @@
     {
      "name": "Mountain place-name dump carousel",
      "rank": 4,
-     "score": 0.04609,
+     "score": 0.04586,
      "style": "editorial",
      "caveats": [
       "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -462,7 +463,7 @@
     {
      "name": "Editorial photo story",
      "rank": 5,
-     "score": 0.04446,
+     "score": 0.0451,
      "style": "editorial",
      "caveats": [
       "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -484,7 +485,7 @@
     {
      "name": "Film-inspired photo story",
      "rank": 6,
-     "score": 0.04324,
+     "score": 0.04403,
      "style": "cinematic",
      "caveats": [
       "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -511,8 +512,8 @@
  "proposal_hash": "b79561e57cf8cfa322e56268614d22ca48e1a7b162ee764f648273807f2ccf42",
  "status": "executed",
  "decision_note": null,
- "expires_at": "2026-12-17T08:08:05.155938+00:00",
- "created_at": "2026-12-17T07:58:05.083423+00:00",
- "decided_at": "2026-12-17T07:58:05.155934+00:00",
- "executed_at": "2026-12-17T07:58:05.202343+00:00"
+ "expires_at": "2026-12-17T08:16:48.285787+00:00",
+ "created_at": "2026-12-17T08:06:48.225573+00:00",
+ "decided_at": "2026-12-17T08:06:48.285785+00:00",
+ "executed_at": "2026-12-17T08:06:48.328571+00:00"
 }

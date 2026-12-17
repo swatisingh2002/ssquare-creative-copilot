@@ -1,32 +1,32 @@
 [
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:1",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:1",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 1,
   "type": "workflow_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.952831+00:00",
+  "ts": "2026-12-17T08:06:48.115024+00:00",
   "data": {}
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:2",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:2",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 2,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.966183+00:00",
+  "ts": "2026-12-17T08:06:48.126954+00:00",
   "data": {
    "node": "classify",
    "agent": "Orchestrator"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:3",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:3",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 3,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.975678+00:00",
+  "ts": "2026-12-17T08:06:48.134976+00:00",
   "data": {
    "node": "classify",
    "agent": "Orchestrator",
@@ -35,24 +35,24 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:4",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:4",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 4,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.981818+00:00",
+  "ts": "2026-12-17T08:06:48.140002+00:00",
   "data": {
    "node": "brief",
    "agent": "Brief Agent"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:5",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:5",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 5,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.988274+00:00",
+  "ts": "2026-12-17T08:06:48.145101+00:00",
   "data": {
    "node": "brief",
    "agent": "Brief Agent",
@@ -82,6 +82,7 @@
       "minimal",
       "handmade"
      ],
+     "slide_count_explicit": true,
      "personalised_from_memory": []
     },
     "kind": "brief"
@@ -90,24 +91,24 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:6",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:6",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 6,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.994145+00:00",
+  "ts": "2026-12-17T08:06:48.150019+00:00",
   "data": {
    "node": "retrieve",
    "agent": "Template RAG Agent"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:7",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:7",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 7,
   "type": "tool_requested",
   "v": 1,
-  "ts": "2026-12-17T07:58:04.996673+00:00",
+  "ts": "2026-12-17T08:06:48.152133+00:00",
   "data": {
    "why": "Search the ssquare template catalogue.",
    "node": "retrieve",
@@ -115,12 +116,12 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:8",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:8",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 8,
   "type": "tool_requested",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.021900+00:00",
+  "ts": "2026-12-17T08:06:48.174046+00:00",
   "data": {
    "why": "You mentioned your photos, so I looked up their metadata to place them.",
    "node": "retrieve",
@@ -128,12 +129,12 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:9",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:9",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 9,
   "type": "tool_completed",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.031391+00:00",
+  "ts": "2026-12-17T08:06:48.181933+00:00",
   "data": {
    "ok": true,
    "node": "retrieve",
@@ -143,12 +144,12 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:10",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:10",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 10,
   "type": "tool_completed",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.033670+00:00",
+  "ts": "2026-12-17T08:06:48.183936+00:00",
   "data": {
    "ok": true,
    "node": "retrieve",
@@ -157,34 +158,34 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:11",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:11",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 11,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.039719+00:00",
+  "ts": "2026-12-17T08:06:48.188909+00:00",
   "data": {
    "node": "retrieve",
    "agent": "Template RAG Agent",
    "output": {
     "data": {
-     "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo",
+     "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo visited goa friends seven-slide carousel photos relaxed travel-diary aesthetic",
      "filters": {
       "styles": "['minimal', 'handmade']"
      },
      "retrieval": {
       "fts": 30,
       "fused": 34,
-      "fts_ms": 8,
+      "fts_ms": 9,
       "vector": 30,
-      "vector_ms": 6,
+      "vector_ms": 4,
       "embedding_model": "hash-v1-384"
      },
      "recommendations": [
       {
        "name": "Indian travel journal",
        "rank": 1,
-       "score": 0.05158,
+       "score": 0.05244,
        "style": "handmade",
        "caveats": [
         "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -207,7 +208,7 @@
       {
        "name": "Travel diary carousel",
        "rank": 2,
-       "score": 0.04672,
+       "score": 0.04745,
        "style": "editorial",
        "caveats": [
         "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -215,7 +216,7 @@
        "reasons": [
         "A 3-page carousel, so it is built for swiping.",
         "Made for trip recap.",
-        "Its description mentions carousel, photo, travel."
+        "Its description mentions carousel, diary, photo."
        ],
        "sources": [
         "template_documents/a5b4a191-4a31-4e6a-b23d-a488ca0c012b"
@@ -229,7 +230,7 @@
       {
        "name": "Place-name dump carousel",
        "rank": 3,
-       "score": 0.04643,
+       "score": 0.04621,
        "style": "editorial",
        "caveats": [
         "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -251,7 +252,7 @@
       {
        "name": "Mountain place-name dump carousel",
        "rank": 4,
-       "score": 0.04609,
+       "score": 0.04586,
        "style": "editorial",
        "caveats": [
         "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -273,7 +274,7 @@
       {
        "name": "Editorial photo story",
        "rank": 5,
-       "score": 0.04446,
+       "score": 0.0451,
        "style": "editorial",
        "caveats": [
         "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -295,7 +296,7 @@
       {
        "name": "Film-inspired photo story",
        "rank": 6,
-       "score": 0.04324,
+       "score": 0.04403,
        "style": "cinematic",
        "caveats": [
         "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -323,36 +324,36 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:12",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:12",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 12,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.047040+00:00",
+  "ts": "2026-12-17T08:06:48.195227+00:00",
   "data": {
    "node": "content",
    "agent": "Content Agent"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:13",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:13",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 13,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.050508+00:00",
+  "ts": "2026-12-17T08:06:48.197988+00:00",
   "data": {
    "node": "design",
    "agent": "Design Agent"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:14",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:14",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 14,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.056465+00:00",
+  "ts": "2026-12-17T08:06:48.202620+00:00",
   "data": {
    "node": "content",
    "agent": "Content Agent",
@@ -453,12 +454,12 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:15",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:15",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 15,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.059626+00:00",
+  "ts": "2026-12-17T08:06:48.205107+00:00",
   "data": {
    "node": "design",
    "agent": "Design Agent",
@@ -509,24 +510,24 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:16",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:16",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 16,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.064996+00:00",
+  "ts": "2026-12-17T08:06:48.210181+00:00",
   "data": {
    "node": "quality",
    "agent": "Quality Agent"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:17",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:17",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 17,
   "type": "agent_progress",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.071107+00:00",
+  "ts": "2026-12-17T08:06:48.216117+00:00",
   "data": {
    "node": "quality",
    "agent": "Quality Agent",
@@ -556,24 +557,24 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:18",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:18",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 18,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.077022+00:00",
+  "ts": "2026-12-17T08:06:48.221563+00:00",
   "data": {
    "node": "propose",
    "agent": "Orchestrator"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:19",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:19",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 19,
   "type": "approval_required",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.093276+00:00",
+  "ts": "2026-12-17T08:06:48.230246+00:00",
   "data": {
    "summary": "Create a 7-page draft 'Goa, slowly' from 'Indian travel journal' in the mock ssquare studio",
    "proposal": {
@@ -602,6 +603,7 @@
       "minimal",
       "handmade"
      ],
+     "slide_count_explicit": true,
      "personalised_from_memory": []
     },
     "action": {
@@ -846,23 +848,23 @@
     },
     "version": 1,
     "recommendations": {
-     "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo",
+     "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo visited goa friends seven-slide carousel photos relaxed travel-diary aesthetic",
      "filters": {
       "styles": "['minimal', 'handmade']"
      },
      "retrieval": {
       "fts": 30,
       "fused": 34,
-      "fts_ms": 8,
+      "fts_ms": 9,
       "vector": 30,
-      "vector_ms": 6,
+      "vector_ms": 4,
       "embedding_model": "hash-v1-384"
      },
      "recommendations": [
       {
        "name": "Indian travel journal",
        "rank": 1,
-       "score": 0.05158,
+       "score": 0.05244,
        "style": "handmade",
        "caveats": [
         "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -885,7 +887,7 @@
       {
        "name": "Travel diary carousel",
        "rank": 2,
-       "score": 0.04672,
+       "score": 0.04745,
        "style": "editorial",
        "caveats": [
         "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -893,7 +895,7 @@
        "reasons": [
         "A 3-page carousel, so it is built for swiping.",
         "Made for trip recap.",
-        "Its description mentions carousel, photo, travel."
+        "Its description mentions carousel, diary, photo."
        ],
        "sources": [
         "template_documents/a5b4a191-4a31-4e6a-b23d-a488ca0c012b"
@@ -907,7 +909,7 @@
       {
        "name": "Place-name dump carousel",
        "rank": 3,
-       "score": 0.04643,
+       "score": 0.04621,
        "style": "editorial",
        "caveats": [
         "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -929,7 +931,7 @@
       {
        "name": "Mountain place-name dump carousel",
        "rank": 4,
-       "score": 0.04609,
+       "score": 0.04586,
        "style": "editorial",
        "caveats": [
         "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -951,7 +953,7 @@
       {
        "name": "Editorial photo story",
        "rank": 5,
-       "score": 0.04446,
+       "score": 0.0451,
        "style": "editorial",
        "caveats": [
         "Has 4 page designs; middle pages repeat to reach 7 slides."
@@ -973,7 +975,7 @@
       {
        "name": "Film-inspired photo story",
        "rank": 6,
-       "score": 0.04324,
+       "score": 0.04403,
        "style": "cinematic",
        "caveats": [
         "Has 3 page designs; middle pages repeat to reach 7 slides."
@@ -996,54 +998,54 @@
      "selected_template_id": "tpl_india_travel_journal"
     }
    },
-   "expires_at": "2026-12-17T08:28:05.081346+00:00",
-   "approval_id": "8e5cff83-3198-4224-9c49-427b4ce6fd84",
+   "expires_at": "2026-12-17T08:36:48.224916+00:00",
+   "approval_id": "737b8488-0e8c-4599-ad17-85cff58c0483",
    "proposal_version": 1
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:20",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:20",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 20,
   "type": "workflow_paused",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.108562+00:00",
+  "ts": "2026-12-17T08:06:48.242508+00:00",
   "data": {
    "reason": "approval",
-   "approval_id": "8e5cff83-3198-4224-9c49-427b4ce6fd84",
+   "approval_id": "737b8488-0e8c-4599-ad17-85cff58c0483",
    "proposal_version": 1
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:21",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:21",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 21,
   "type": "workflow_resumed",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.163322+00:00",
+  "ts": "2026-12-17T08:06:48.292594+00:00",
   "data": {
    "retry": false
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:22",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:22",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 22,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.176464+00:00",
+  "ts": "2026-12-17T08:06:48.304775+00:00",
   "data": {
    "node": "execute",
    "agent": "ssquare integration"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:23",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:23",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 23,
   "type": "tool_requested",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.180407+00:00",
+  "ts": "2026-12-17T08:06:48.308295+00:00",
   "data": {
    "why": "You approved this proposal.",
    "node": "execute",
@@ -1051,12 +1053,12 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:24",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:24",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 24,
   "type": "tool_completed",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.205368+00:00",
+  "ts": "2026-12-17T08:06:48.332576+00:00",
   "data": {
    "ok": true,
    "node": "execute",
@@ -1067,26 +1069,26 @@
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:25",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:25",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 25,
   "type": "agent_started",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.210899+00:00",
+  "ts": "2026-12-17T08:06:48.337339+00:00",
   "data": {
    "node": "handoff",
    "agent": "Orchestrator"
   }
  },
  {
-  "id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7:26",
-  "run_id": "4c0fdcfd-2203-4023-8437-e05e4a3f6ae7",
+  "id": "9f3e121d-0599-44e3-8d50-94e97ceed40f:26",
+  "run_id": "9f3e121d-0599-44e3-8d50-94e97ceed40f",
   "seq": 26,
   "type": "workflow_completed",
   "v": 1,
-  "ts": "2026-12-17T07:58:05.222562+00:00",
+  "ts": "2026-12-17T08:06:48.347622+00:00",
   "data": {
-   "answer": "Draft created in the mock ssquare studio (demo adapter, not the real studio): \"Goa, slowly\", 7 pages. Project reference: mock_prj_cb03c90bfcd2caab (revision 1). Open path: /app/carousel/mock_prj_cb03c90bfcd2caab.",
+   "answer": "Draft created in the mock ssquare studio (demo adapter, not the real studio): \"Goa, slowly\", 7 pages. Project reference: mock_prj_dcf46c68278f690b (revision 1). Open path: /app/carousel/mock_prj_dcf46c68278f690b.",
    "result": {
     "name": "Goa, slowly",
     "adapter": "MockSSquareAdapter",
@@ -1184,8 +1186,8 @@
     },
     "revision": 1,
     "page_count": 7,
-    "project_id": "mock_prj_cb03c90bfcd2caab",
-    "open_url_path": "/app/carousel/mock_prj_cb03c90bfcd2caab",
+    "project_id": "mock_prj_dcf46c68278f690b",
+    "open_url_path": "/app/carousel/mock_prj_dcf46c68278f690b",
     "proposal_version": 1,
     "memory_suggestions": [
      {

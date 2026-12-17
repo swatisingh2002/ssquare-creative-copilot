@@ -1,0 +1,12 @@
+{"id":"b01","message":"I visited Goa with my friends. Help me create a seven-slide Instagram carousel using my photos. I want a relaxed travel-diary aesthetic.","expected":{"content_format":"carousel","slide_count":7,"location":"Goa","uses_own_photos":true},"expect_clarification":false}
+{"id":"b02","message":"Make a 5 slide carousel of what I ate in Bangalore","expected":{"content_format":"carousel","slide_count":5,"location":"Bangalore"},"expect_clarification":false}
+{"id":"b03","message":"Design an Instagram story for my birthday party","expected":{"content_format":"story","occasion":"birthday"},"expect_clarification":false}
+{"id":"b04","message":"Create a post announcing our cafe opening, bold and colourful","expected":{"content_format":"post"},"expect_clarification":false}
+{"id":"b05","message":"Make a collage of my Diwali photos with family","expected":{"content_format":"collage","occasion":"Diwali","uses_own_photos":true},"expect_clarification":false}
+{"id":"b06","message":"Help me make something for Instagram","expected":{},"expect_clarification":true}
+{"id":"b07","message":"Create a carousel","expected":{"content_format":"carousel"},"expect_clarification":true}
+{"id":"b08","message":"Make a minimal 3-slide carousel about my Jaipur trip","expected":{"content_format":"carousel","slide_count":3,"location":"Jaipur","preferred_styles":["minimal"]},"expect_clarification":false}
+{"id":"b09","message":"Make a cinematic 6 slide carousel from my Mumbai monsoon photos","expected":{"content_format":"carousel","slide_count":6,"location":"Mumbai","preferred_styles":["cinematic"],"uses_own_photos":true},"expect_clarification":false}
+{"id":"b10","message":"Plan a ten-slide carousel of photography tips","expected":{"content_format":"carousel","slide_count":10},"expect_clarification":false}
+{"id":"b11","message":"I want a playful story for my wedding anniversary","expected":{"content_format":"story","preferred_styles":["playful"],"occasion":"anniversary"},"expect_clarification":false}
+{"id":"b12","message":"Create a four slide Holi festival photo dump carousel with my pictures","expected":{"content_format":"carousel","slide_count":4,"occasion":"Holi","uses_own_photos":true},"expect_clarification":false}
