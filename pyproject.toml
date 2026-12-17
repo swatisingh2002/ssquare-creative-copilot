@@ -28,5 +28,7 @@ ignore = ["S101", "B008", "S105", "S106"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+addopts = "--import-mode=importlib"
+pythonpath = ["services/api"]
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
