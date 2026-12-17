@@ -38,7 +38,7 @@ async def _start_session(deps: AppDeps, user: User, request: Request, response: 
 async def register(body: RegisterIn, request: Request, response: Response, deps: AppDeps = Depends(get_deps)):
     if not deps.settings.allow_registration:
         raise HTTPException(403, {"code": "registration_closed", "message": "Registration is closed; use a demo account."})
-    ok, _ = deps.limiter.check(f"register:{_client_ip(request)}", 5, 3600)
+    ok, _ = deps.limiter.check(f"register:{_client_ip(request)}", deps.settings.registrations_per_hour_per_ip, 3600)
     if not ok:
         raise HTTPException(429, {"code": "rate_limited", "message": "Too many sign-ups from this address."})
     email = body.email.lower()

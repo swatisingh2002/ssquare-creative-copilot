@@ -111,6 +111,10 @@ def create_app(settings: Settings | None = None, deps: AppDeps | None = None) ->
                 "llm_provider": d.llm.provider.name, "embedding_model": d.embedder.model_id,
                 "ssquare_adapter": d.adapter.info().name, "adapter_is_mock": d.adapter.info().is_mock}
 
+    if settings.app_env == "test":
+        from .api import routes_testing
+
+        app.include_router(routes_testing.router)
     for r in (routes_auth, routes_conversations, routes_runs, routes_memory, routes_misc):
         app.include_router(r.router)
     return app

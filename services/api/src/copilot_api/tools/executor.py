@@ -12,7 +12,6 @@ from uuid import UUID
 
 from pydantic import ValidationError
 from sqlalchemy import select
-
 from ssquare_adapter import AdapterError
 
 from ..auth.principal import Principal

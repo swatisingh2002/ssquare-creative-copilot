@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-from sqlalchemy import func, select
-
 from copilot_api.db.models import TemplateDocument, TemplateEmbedding
 from copilot_api.rag.embeddings import HashEmbedder
 from copilot_api.rag.indexer import index_catalogue, index_documents
 from copilot_api.rag.normalise import SourceDocument
 from copilot_api.rag.retriever import RetrievalFilters
+from sqlalchemy import func, select
 
 from .conftest import GOA, login, new_conversation, send
 
@@ -105,10 +104,9 @@ async def test_saving_preferences_only_on_explicit_request(client):
 async def test_expired_memories_are_purged(client):
     from datetime import timedelta
 
-    from sqlalchemy import update
-
     from copilot_api.db.base import utcnow
     from copilot_api.db.models import UserMemory
+    from sqlalchemy import update
 
     await login(client)
     await client.put("/api/v1/memories", json={"category": "tone", "key": "tone", "value": "witty"})

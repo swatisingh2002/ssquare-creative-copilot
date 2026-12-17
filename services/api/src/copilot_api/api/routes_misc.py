@@ -5,7 +5,6 @@ from typing import Any
 
 from fastapi import APIRouter, Body, Depends, HTTPException
 from sqlalchemy import select
-
 from ssquare_adapter import NotFound
 from ssquare_adapter.catalogue import all_templates, catalogue_version
 

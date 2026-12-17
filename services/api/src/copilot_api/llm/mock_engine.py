@@ -300,7 +300,7 @@ def design_plan(p: dict[str, Any]) -> dict[str, Any]:
     if hand and hand not in (heading, body):
         typography["accent"] = hand
     pages = t["page_count"]
-    layout = [f"Slide 1: the template's cover page with the title as the main focal point."]
+    layout = ["Slide 1: the template's cover page with the title as the main focal point."]
     if n > 1:
         if pages >= 3:
             reps = "repeats" if n - 2 > pages - 2 else "uses"

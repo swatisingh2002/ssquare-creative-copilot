@@ -7,7 +7,6 @@ from typing import Any
 from uuid import UUID
 
 from sqlalchemy import select
-
 from ssquare_adapter import MockSSquareAdapter, SSquareAdapter, SSquareAPIAdapter
 
 from .auth.principal import ALL_SCOPES, Principal

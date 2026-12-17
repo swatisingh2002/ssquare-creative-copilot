@@ -1,0 +1,37 @@
+import { defineConfig, devices } from "@playwright/test";
+
+/**
+ * End-to-end tests against the real stack: FastAPI + LangGraph + PostgreSQL/pgvector + Next.js.
+ * Only the model provider is deterministic (mock) and the ssquare studio adapter is the mock adapter.
+ */
+const API_PORT = 8100;
+const WEB_PORT = 3100;
+const root = "../..";
+const db = process.env.E2E_DATABASE_URL ?? "postgresql+psycopg://copilot:copilot@localhost:5432/copilot_e2e";
+
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 60_000,
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
+  use: { baseURL: `http://127.0.0.1:${WEB_PORT}`, trace: "retain-on-failure", screenshot: "only-on-failure" },
+  projects: [{ name: "chrome", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL ?? "chrome", viewport: { width: 1440, height: 1000 } } }],
+  webServer: [
+    {
+      command: `cd ${root}/services/api && ../../.venv/bin/alembic upgrade head && ../../.venv/bin/copilot-api serve --port ${API_PORT}`,
+      url: `http://127.0.0.1:${API_PORT}/health/ready`,
+      env: { APP_ENV: "test", DATABASE_URL: db, RATE_LIMIT_PER_MINUTE: "500", WORKFLOW_RATE_LIMIT_PER_HOUR: "500", MAX_CONCURRENT_WORKFLOWS_PER_USER: "5", REGISTRATIONS_PER_HOUR_PER_IP: "500", LOG_LEVEL: "WARNING" },
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: `npx next start -p ${WEB_PORT} -H 127.0.0.1`,
+      url: `http://127.0.0.1:${WEB_PORT}/login`,
+      env: { API_INTERNAL_URL: `http://127.0.0.1:${API_PORT}` },
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+  ],
+});

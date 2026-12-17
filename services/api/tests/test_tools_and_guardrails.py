@@ -5,14 +5,23 @@ from __future__ import annotations
 from uuid import uuid4
 
 import httpx
-from sqlalchemy import select
-
 from copilot_api.db.models import AuditEvent, ToolExecution
 from copilot_api.guardrails.injection import scan_for_injection
 from copilot_api.guardrails.redaction import redact, redact_text
+from sqlalchemy import select
 
-from .conftest import CSRF, GOA, decide, login, make_client, new_conversation, pending_approval, send, make_settings, \
-    wait_run
+from .conftest import (
+    CSRF,
+    GOA,
+    decide,
+    login,
+    make_client,
+    make_settings,
+    new_conversation,
+    pending_approval,
+    send,
+    wait_run,
+)
 
 
 async def _token(c: httpx.AsyncClient, scopes: list[str]) -> str:

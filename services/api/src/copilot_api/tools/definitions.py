@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ssquare_adapter import DraftPatch, DraftSlide, ProjectDraftCreate, TemplateQuery, UserContext, build_document
+from ssquare_adapter import DraftPatch, DraftSlide, ProjectDraftCreate, UserContext, build_document
 from ssquare_adapter.models import CopilotSource
 
 from ..auth.principal import Principal

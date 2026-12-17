@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     tool_timeout_s: float = 10.0
     max_quality_revisions: int = 2
     allow_registration: bool = True
+    registrations_per_hour_per_ip: int = 5
 
     # Observability
     otel_exporter_otlp_endpoint: str | None = None

@@ -1,0 +1,56 @@
+import { describe, expect, it, vi } from "vitest";
+import type { WorkflowEvent } from "@ssquare/contracts";
+import { parseSse, streamRunEvents } from "@/lib/sse";
+import { goaEvents, sseBody, streamResponse } from "./fixtures";
+
+describe("parseSse", () => {
+  it("parses frames split across chunks and keeps the remainder", () => {
+    const { frames, rest } = parseSse("retry: 2000\n\nid: a:1\nevent: x\ndata: {\"a\":1}\n\n: keepalive\n\nid: a:2\nda");
+    expect(frames.map((f) => f.id)).toEqual([undefined, "a:1"]);
+    expect(frames[1]?.data).toBe('{"a":1}');
+    expect(rest).toBe("id: a:2\nda");
+  });
+});
+
+describe("streamRunEvents", () => {
+  it("streams and validates every event of a real workflow", async () => {
+    const got: WorkflowEvent[] = [];
+    const fetchImpl = vi.fn(async () => streamResponse(sseBody(goaEvents)));
+    await streamRunEvents("r", { onEvent: (e) => got.push(e) }, { signal: new AbortController().signal, fetchImpl });
+    expect(got.map((e) => e.seq)).toEqual(goaEvents.map((e) => e.seq));
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("reconnects with Last-Event-ID after a dropped connection", async () => {
+    const half = Math.floor(goaEvents.length / 2);
+    const calls: (string | undefined)[] = [];
+    const fetchImpl = vi.fn(async (_url: string, init?: RequestInit) => {
+      const h = (init?.headers ?? {}) as Record<string, string>;
+      calls.push(h["last-event-id"]);
+      return calls.length === 1 ? streamResponse(sseBody(goaEvents.slice(0, half), false)) : streamResponse(sseBody(goaEvents.slice(half)));
+    });
+    const got: number[] = [];
+    const statuses: string[] = [];
+    await streamRunEvents("r", { onEvent: (e) => got.push(e.seq), onStatus: (s) => statuses.push(s) },
+      { signal: new AbortController().signal, fetchImpl: fetchImpl as unknown as typeof fetch, baseDelayMs: 1 });
+    expect(calls).toEqual([undefined, goaEvents[half - 1]!.id]);
+    expect(got).toEqual(goaEvents.map((e) => e.seq));
+    expect(statuses).toContain("reconnecting");
+  });
+
+  it("drops events that fail the contract instead of crashing", async () => {
+    const bad = `id: x:1\nevent: agent_started\ndata: {"type":"agent_thought"}\n\n` + sseBody(goaEvents.slice(0, 2));
+    const invalid: string[] = [];
+    const got: number[] = [];
+    await streamRunEvents("r", { onEvent: (e) => got.push(e.seq), onInvalid: (r) => invalid.push(r) },
+      { signal: new AbortController().signal, fetchImpl: async () => streamResponse(bad) });
+    expect(invalid).toHaveLength(1);
+    expect(got).toEqual([1, 2]);
+  });
+
+  it("stops on 401", async () => {
+    const fetchImpl = vi.fn(async () => new Response("", { status: 401 }));
+    await streamRunEvents("r", { onEvent: () => {} }, { signal: new AbortController().signal, fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+});

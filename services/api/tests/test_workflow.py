@@ -4,10 +4,9 @@ from datetime import timedelta
 from uuid import UUID
 
 import httpx
-from sqlalchemy import func, select, update
-
 from copilot_api.db.models import Approval, MockStudioProject, ToolExecution
 from copilot_api.llm.mock_provider import FaultyProvider, MockLLMProvider
+from sqlalchemy import func, select, update
 
 from .conftest import GOA, decide, login, make_client, new_conversation, pending_approval, send, wait_run
 

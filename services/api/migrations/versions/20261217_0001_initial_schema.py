@@ -6,9 +6,9 @@ Create Date: 2026-12-17 07:21:57.446734
 """
 from collections.abc import Sequence
 
+import pgvector.sqlalchemy
 import sqlalchemy as sa
 from alembic import op
-import pgvector.sqlalchemy
 from sqlalchemy.dialects import postgresql
 
 revision: str = '0001'

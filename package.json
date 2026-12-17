@@ -1,0 +1,12 @@
+{
+  "name": "ssquare-creative-copilot",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter @ssquare/web dev",
+    "build:web": "pnpm --filter @ssquare/web build",
+    "test:web": "pnpm --filter @ssquare/contracts test && pnpm --filter @ssquare/web test",
+    "typecheck": "pnpm -r typecheck",
+    "e2e": "pnpm --filter @ssquare/web e2e"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

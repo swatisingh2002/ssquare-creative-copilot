@@ -10,12 +10,11 @@ from pathlib import Path
 
 import httpx
 import pytest
-from sqlalchemy import text
-from sqlalchemy.ext.asyncio import create_async_engine
-
 from copilot_api.config import Settings
 from copilot_api.deps import build_deps
 from copilot_api.main import create_app
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import create_async_engine
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL", "postgresql+psycopg://copilot:copilot@localhost:5432/copilot_test")
 API_DIR = Path(__file__).resolve().parents[1]

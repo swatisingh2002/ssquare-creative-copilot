@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 from sqlalchemy import select
-
 from ssquare_adapter import InvalidRequest, NotFound, page_plan
 
 from ..approvals.service import create_approval

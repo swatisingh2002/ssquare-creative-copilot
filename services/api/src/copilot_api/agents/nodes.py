@@ -16,7 +16,6 @@ from uuid import UUID
 from langchain_core.runnables import RunnableConfig
 from langgraph.types import interrupt
 from sqlalchemy import select, update
-
 from ssquare_adapter.catalogue import template_by_id
 from ssquare_adapter.mapping import page_plan
 

@@ -75,7 +75,7 @@ def page_plan(template: TemplateDetail, slide_count: int) -> list[int]:
     if has_spans and slide_count != n:
         raise InvalidRequest(f"template {template.id} joins its {n} pages panoramically; it needs exactly {n} slides")
     if slide_count <= n:
-        if slide_count == n or n < 3:
+        if slide_count == n or n < 3 or slide_count == 1:
             return list(range(slide_count))
         return list(range(slide_count - 1)) + [n - 1]
     middle = list(range(1, n - 1)) if n >= 3 else list(range(n))

@@ -1,0 +1,518 @@
+{
+ "approval_id": "8b7f74ce-fed0-4d3e-85d7-c9e97e69042f",
+ "run_id": "68082e22-8365-4a0f-a589-1607e5791541",
+ "action_name": "create_project_draft",
+ "action_params": {
+  "name": "Goa, slowly",
+  "slides": [
+   {
+    "body": "Good company, salt air and no fixed\u2026",
+    "index": 1,
+    "title": "Goa, slowly",
+    "kicker": null,
+    "purpose": "cover",
+    "photo_hint": "Your strongest wide shot",
+    "media_asset_ids": [
+     "ast_goa_beach_friends"
+    ]
+   },
+   {
+    "body": "Bags down, shoes off, and the trip finally starts.",
+    "index": 2,
+    "title": "Day one, unpacked",
+    "kicker": null,
+    "purpose": "story",
+    "photo_hint": "Photo for 'day one, unpacked'",
+    "media_asset_ids": [
+     "ast_goa_shack_lunch"
+    ]
+   },
+   {
+    "body": "Long walks, wrong turns and the good kind of tired.",
+    "index": 3,
+    "title": "Where the days went",
+    "kicker": null,
+    "purpose": "highlight",
+    "photo_hint": "Photo for 'where the days went'",
+    "media_asset_ids": [
+     "ast_goa_fort_view"
+    ]
+   },
+   {
+    "body": "Every meal turned into a plan for the next one.",
+    "index": 4,
+    "title": "Food we still talk about",
+    "kicker": null,
+    "purpose": "story",
+    "photo_hint": "Photo for 'food we still talk about'",
+    "media_asset_ids": [
+     "ast_goa_scooter_ride"
+    ]
+   },
+   {
+    "body": "We stopped whatever we were doing to watch it.",
+    "index": 5,
+    "title": "Golden hour, every\u2026",
+    "kicker": null,
+    "purpose": "highlight",
+    "photo_hint": "Photo for 'golden hour, every evening'",
+    "media_asset_ids": [
+     "ast_goa_old_church"
+    ]
+   },
+   {
+    "body": "The in-between bits we almost forgot to photograph.",
+    "index": 6,
+    "title": "The little moments",
+    "kicker": null,
+    "purpose": "story",
+    "photo_hint": "Photo for 'the little moments'",
+    "media_asset_ids": [
+     "ast_goa_market"
+    ]
+   },
+   {
+    "body": "Which place should we go to next? Tell\u2026",
+    "index": 7,
+    "title": "Until next time, Goa",
+    "kicker": null,
+    "purpose": "closing",
+    "photo_hint": "A calm closing photo",
+    "media_asset_ids": [
+     "ast_goa_sunset_pier"
+    ]
+   }
+  ],
+  "slide_count": 7,
+  "template_id": "tpl_india_travel_journal",
+  "template_version": 1
+ },
+ "proposal": {
+  "brief": {
+   "goal": "Create a 7-slide carousel about Goa trip with friends",
+   "tone": "relaxed, warm and casual",
+   "topic": "Goa trip with friends",
+   "aspect": "portrait",
+   "colours": [],
+   "audience": "friends and followers",
+   "location": "Goa",
+   "occasion": "travel",
+   "platform": "instagram",
+   "assumptions": [],
+   "slide_count": 7,
+   "missing_info": [],
+   "must_include": [
+    "Goa"
+   ],
+   "mood_keywords": [
+    "relaxed"
+   ],
+   "content_format": "carousel",
+   "uses_own_photos": true,
+   "preferred_styles": [
+    "minimal",
+    "handmade"
+   ],
+   "personalised_from_memory": []
+  },
+  "action": {
+   "tool": "create_project_draft",
+   "params": {
+    "name": "Goa, slowly",
+    "slides": [
+     {
+      "body": "Good company, salt air and no fixed\u2026",
+      "index": 1,
+      "title": "Goa, slowly",
+      "kicker": null,
+      "purpose": "cover",
+      "photo_hint": "Your strongest wide shot",
+      "media_asset_ids": [
+       "ast_goa_beach_friends"
+      ]
+     },
+     {
+      "body": "Bags down, shoes off, and the trip finally starts.",
+      "index": 2,
+      "title": "Day one, unpacked",
+      "kicker": null,
+      "purpose": "story",
+      "photo_hint": "Photo for 'day one, unpacked'",
+      "media_asset_ids": [
+       "ast_goa_shack_lunch"
+      ]
+     },
+     {
+      "body": "Long walks, wrong turns and the good kind of tired.",
+      "index": 3,
+      "title": "Where the days went",
+      "kicker": null,
+      "purpose": "highlight",
+      "photo_hint": "Photo for 'where the days went'",
+      "media_asset_ids": [
+       "ast_goa_fort_view"
+      ]
+     },
+     {
+      "body": "Every meal turned into a plan for the next one.",
+      "index": 4,
+      "title": "Food we still talk about",
+      "kicker": null,
+      "purpose": "story",
+      "photo_hint": "Photo for 'food we still talk about'",
+      "media_asset_ids": [
+       "ast_goa_scooter_ride"
+      ]
+     },
+     {
+      "body": "We stopped whatever we were doing to watch it.",
+      "index": 5,
+      "title": "Golden hour, every\u2026",
+      "kicker": null,
+      "purpose": "highlight",
+      "photo_hint": "Photo for 'golden hour, every evening'",
+      "media_asset_ids": [
+       "ast_goa_old_church"
+      ]
+     },
+     {
+      "body": "The in-between bits we almost forgot to photograph.",
+      "index": 6,
+      "title": "The little moments",
+      "kicker": null,
+      "purpose": "story",
+      "photo_hint": "Photo for 'the little moments'",
+      "media_asset_ids": [
+       "ast_goa_market"
+      ]
+     },
+     {
+      "body": "Which place should we go to next? Tell\u2026",
+      "index": 7,
+      "title": "Until next time, Goa",
+      "kicker": null,
+      "purpose": "closing",
+      "photo_hint": "A calm closing photo",
+      "media_asset_ids": [
+       "ast_goa_sunset_pier"
+      ]
+     }
+    ],
+    "slide_count": 7,
+    "template_id": "tpl_india_travel_journal",
+    "template_version": 1
+   },
+   "summary": "Create a 7-page draft 'Goa, slowly' from 'Indian travel journal' in the mock ssquare studio",
+   "reversible": true,
+   "target_system": "ssquare_mock"
+  },
+  "design": {
+   "layout": [
+    "Slide 1: the template's cover page with the title as the main focal point.",
+    "Slides 2\u20136: repeats the template's middle page design for a steady rhythm.",
+    "Slide 7: the template's closing page with a soft call to action."
+   ],
+   "colours": [
+    {
+     "hex": "#FFFDF8",
+     "role": "background"
+    },
+    {
+     "hex": "#28468C",
+     "role": "text"
+    },
+    {
+     "hex": "#F4EEE2",
+     "role": "accent"
+    },
+    {
+     "hex": "#A1572F",
+     "role": "highlight"
+    }
+   ],
+   "typography": {
+    "body": "Caveat",
+    "heading": "Fraunces"
+   },
+   "composition": "Photo-led carousel in a handmade style: one strong image per slide, generous margins and short text, keeping a relaxed feel.",
+   "template_id": "tpl_india_travel_journal",
+   "photo_placement": [
+    "Slide 1: your widest, brightest photo as the full-bleed cover.",
+    "Middle slides: one photo per slide, alternating close-ups and wide shots.",
+    "Slide 7: a calm closing shot (a sunset or a group photo works well)."
+   ],
+   "respects_template": [
+    "Uses only the template's fonts: Fraunces, Caveat.",
+    "Keeps the template's 1080\u00d71350 canvas."
+   ]
+  },
+  "content": {
+   "title": "Goa, slowly",
+   "slides": [
+    {
+     "body": "Good company, salt air and no fixed\u2026",
+     "index": 1,
+     "title": "Goa, slowly",
+     "kicker": null,
+     "purpose": "cover",
+     "photo_hint": "Your strongest wide shot",
+     "media_asset_ids": [
+      "ast_goa_beach_friends"
+     ]
+    },
+    {
+     "body": "Bags down, shoes off, and the trip finally starts.",
+     "index": 2,
+     "title": "Day one, unpacked",
+     "kicker": null,
+     "purpose": "story",
+     "photo_hint": "Photo for 'day one, unpacked'",
+     "media_asset_ids": [
+      "ast_goa_shack_lunch"
+     ]
+    },
+    {
+     "body": "Long walks, wrong turns and the good kind of tired.",
+     "index": 3,
+     "title": "Where the days went",
+     "kicker": null,
+     "purpose": "highlight",
+     "photo_hint": "Photo for 'where the days went'",
+     "media_asset_ids": [
+      "ast_goa_fort_view"
+     ]
+    },
+    {
+     "body": "Every meal turned into a plan for the next one.",
+     "index": 4,
+     "title": "Food we still talk about",
+     "kicker": null,
+     "purpose": "story",
+     "photo_hint": "Photo for 'food we still talk about'",
+     "media_asset_ids": [
+      "ast_goa_scooter_ride"
+     ]
+    },
+    {
+     "body": "We stopped whatever we were doing to watch it.",
+     "index": 5,
+     "title": "Golden hour, every\u2026",
+     "kicker": null,
+     "purpose": "highlight",
+     "photo_hint": "Photo for 'golden hour, every evening'",
+     "media_asset_ids": [
+      "ast_goa_old_church"
+     ]
+    },
+    {
+     "body": "The in-between bits we almost forgot to photograph.",
+     "index": 6,
+     "title": "The little moments",
+     "kicker": null,
+     "purpose": "story",
+     "photo_hint": "Photo for 'the little moments'",
+     "media_asset_ids": [
+      "ast_goa_market"
+     ]
+    },
+    {
+     "body": "Which place should we go to next? Tell\u2026",
+     "index": 7,
+     "title": "Until next time, Goa",
+     "kicker": null,
+     "purpose": "closing",
+     "photo_hint": "A calm closing photo",
+     "media_asset_ids": [
+      "ast_goa_sunset_pier"
+     ]
+    }
+   ],
+   "caption": "Goa, slowly. Swipe through the highlights.",
+   "hashtags": [
+    "#goa",
+    "#goadiaries",
+    "#traveldiary",
+    "#photodump"
+   ],
+   "narrative": "Opens with a cover, moves through 5 moments and ends with a question to start a conversation."
+  },
+  "quality": {
+   "score": 1.0,
+   "issues": [],
+   "passed": true,
+   "checks_run": [
+    "slide_count",
+    "required_fields",
+    "structure",
+    "text_length",
+    "template_match",
+    "fonts",
+    "contrast",
+    "page_feasibility",
+    "unsupported_claims",
+    "brief_consistency",
+    "injection_in_output",
+    "missing_info"
+   ]
+  },
+  "version": 1,
+  "recommendations": {
+   "query": "Goa trip with friends travel Goa minimal handmade relaxed instagram carousel photo",
+   "filters": {
+    "styles": "['minimal', 'handmade']"
+   },
+   "retrieval": {
+    "fts": 30,
+    "fused": 34,
+    "fts_ms": 8,
+    "vector": 30,
+    "vector_ms": 6,
+    "embedding_model": "hash-v1-384"
+   },
+   "recommendations": [
+    {
+     "name": "Indian travel journal",
+     "rank": 1,
+     "score": 0.05158,
+     "style": "handmade",
+     "caveats": [
+      "Has 3 page designs; middle pages repeat to reach 7 slides."
+     ],
+     "reasons": [
+      "A 3-page carousel, so it is built for swiping.",
+      "Its handmade style matches the look you asked for.",
+      "Made for travel diary.",
+      "Its description mentions carousel, photo, travel."
+     ],
+     "sources": [
+      "template_documents/695ab6fc-b7e0-4f36-b61f-603cff0d84d4"
+     ],
+     "category": "Indian Culture",
+     "page_count": 3,
+     "template_id": "tpl_india_travel_journal",
+     "project_type": "carousel",
+     "thumbnail_url": "/template-thumbs/tpl_india_travel_journal-1.webp"
+    },
+    {
+     "name": "Travel diary carousel",
+     "rank": 2,
+     "score": 0.04672,
+     "style": "editorial",
+     "caveats": [
+      "Has 3 page designs; middle pages repeat to reach 7 slides."
+     ],
+     "reasons": [
+      "A 3-page carousel, so it is built for swiping.",
+      "Made for trip recap.",
+      "Its description mentions carousel, photo, travel."
+     ],
+     "sources": [
+      "template_documents/a5b4a191-4a31-4e6a-b23d-a488ca0c012b"
+     ],
+     "category": "Travel",
+     "page_count": 3,
+     "template_id": "tpl_travel_diary",
+     "project_type": "carousel",
+     "thumbnail_url": "/template-thumbs/tpl_travel_diary-1.webp"
+    },
+    {
+     "name": "Place-name dump carousel",
+     "rank": 3,
+     "score": 0.04643,
+     "style": "editorial",
+     "caveats": [
+      "Has 4 page designs; middle pages repeat to reach 7 slides."
+     ],
+     "reasons": [
+      "A 4-page carousel, so it is built for swiping.",
+      "Made for trip recap.",
+      "Its description mentions carousel, instagram, photo."
+     ],
+     "sources": [
+      "template_documents/f8cc6de2-9055-4c48-88c4-1b815368ef6a"
+     ],
+     "category": "Travel",
+     "page_count": 4,
+     "template_id": "tpl_city_dump",
+     "project_type": "carousel",
+     "thumbnail_url": "/template-thumbs/tpl_city_dump-1.webp"
+    },
+    {
+     "name": "Mountain place-name dump carousel",
+     "rank": 4,
+     "score": 0.04609,
+     "style": "editorial",
+     "caveats": [
+      "Has 4 page designs; middle pages repeat to reach 7 slides."
+     ],
+     "reasons": [
+      "A 4-page carousel, so it is built for swiping.",
+      "Made for trip recap.",
+      "Its description mentions carousel, instagram, photo."
+     ],
+     "sources": [
+      "template_documents/8e7c1387-ec4f-440f-a88b-7e54a0564122"
+     ],
+     "category": "Travel",
+     "page_count": 4,
+     "template_id": "tpl_place_dump_manali",
+     "project_type": "carousel",
+     "thumbnail_url": "/template-thumbs/tpl_place_dump_manali-1.webp"
+    },
+    {
+     "name": "Editorial photo story",
+     "rank": 5,
+     "score": 0.04446,
+     "style": "editorial",
+     "caveats": [
+      "Has 4 page designs; middle pages repeat to reach 7 slides."
+     ],
+     "reasons": [
+      "A 4-page carousel, so it is built for swiping.",
+      "Made for travel diary.",
+      "Its description mentions carousel, photo, travel."
+     ],
+     "sources": [
+      "template_documents/19f3b22f-6007-4f06-877c-c044efe250e7"
+     ],
+     "category": "Editorial",
+     "page_count": 4,
+     "template_id": "tpl_photo_story_carousel",
+     "project_type": "carousel",
+     "thumbnail_url": "/template-thumbs/tpl_photo_story_carousel-1.webp"
+    },
+    {
+     "name": "Film-inspired photo story",
+     "rank": 6,
+     "score": 0.04324,
+     "style": "cinematic",
+     "caveats": [
+      "Has 3 page designs; middle pages repeat to reach 7 slides."
+     ],
+     "reasons": [
+      "A 3-page carousel, so it is built for swiping.",
+      "Made for trip recap.",
+      "Its description mentions carousel, photo."
+     ],
+     "sources": [
+      "template_documents/e9d0c8ef-1c80-4099-a3a2-98973ae72212"
+     ],
+     "category": "Travel",
+     "page_count": 3,
+     "template_id": "tpl_film_story",
+     "project_type": "carousel",
+     "thumbnail_url": "/template-thumbs/tpl_film_story-1.webp"
+    }
+   ],
+   "selected_template_id": "tpl_india_travel_journal"
+  }
+ },
+ "proposal_version": 1,
+ "proposal_hash": "b79561e57cf8cfa322e56268614d22ca48e1a7b162ee764f648273807f2ccf42",
+ "status": "executed",
+ "decision_note": null,
+ "expires_at": "2026-12-17T08:04:55.175538+00:00",
+ "created_at": "2026-12-17T07:54:55.120629+00:00",
+ "decided_at": "2026-12-17T07:54:55.175535+00:00",
+ "executed_at": "2026-12-17T07:54:55.216213+00:00"
+}

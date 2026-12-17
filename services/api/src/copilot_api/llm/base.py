@@ -96,7 +96,7 @@ class LLMClient:
         with span(f"llm.{task}", {"llm.provider": self.provider.name, "llm.model": self.provider.model,
                                   "llm.prompt_version": prompt.version, "agent.node": ctx.node}) as sp:
             try:
-                for attempts in range(1, self.max_retries + 2):
+                for attempts in range(1, self.max_retries + 2):  # noqa: B007 (read in finally)
                     try:
                         raw = await asyncio.wait_for(
                             self.provider.complete_json(task=task, system=prompt.system, payload=payload,
