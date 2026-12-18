@@ -12,9 +12,8 @@ Stated plainly, so nobody has to discover them.
   is tested against stubs only. Drafts are created in the mock studio and labelled as such.
 * **Not deployed to the cloud yet.** Docker images and the compose stack are verified locally; `render.yaml` and
   the deployment guide are ready, but no public URL exists until hosting accounts are set up.
-* **CI has not run on GitHub yet.** The workflow file is written and each of its steps was run locally, but the
-  repository has not been pushed.
-* **MCP with a desktop client** (Claude Desktop, IDEs) is untested; the same stdio transport is exercised by a
+* **CI results on GitHub are not yet reviewed.** Each step of the workflow was run locally first.
+* **MCP with a desktop client** (desktop apps, IDEs) is untested; the same stdio transport is exercised by a
   real subprocess demo.
 
 ## Quality

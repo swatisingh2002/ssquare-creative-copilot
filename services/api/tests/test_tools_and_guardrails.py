@@ -1,4 +1,4 @@
-"""Adversarial and permission tests (Phase 10)."""
+"""Adversarial and permission tests."""
 
 from __future__ import annotations
 

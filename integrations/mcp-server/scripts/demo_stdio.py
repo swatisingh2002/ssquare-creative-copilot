@@ -1,4 +1,4 @@
-"""Demo: launch the ssquare MCP server as a stdio subprocess (as Claude Desktop would) and call its tools.
+"""Demo: launch the ssquare MCP server as a stdio subprocess (as a desktop MCP client would) and call its tools.
 
 Usage (API must be running, e.g. `uv run copilot-api serve`):
     SSQUARE_COPILOT_TOKEN=ssq_pat_... uv run python integrations/mcp-server/scripts/demo_stdio.py

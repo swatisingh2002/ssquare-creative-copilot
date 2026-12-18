@@ -1,6 +1,6 @@
 # MCP integration
 
-`integrations/mcp-server` exposes the Copilot's tools to any MCP client (Claude Desktop, Claude Code, IDE
+`integrations/mcp-server` exposes the Copilot's tools to any MCP client (desktop assistants, IDE
 agents) with the official MCP Python SDK. It is a thin process: it holds a user's personal access token and
 forwards each call to the API's tool gateway (`POST /api/v1/tools/{name}`), where the same `ToolExecutor` that
 the agents use validates, authorises, audits and executes it. The MCP server has no database access and no
@@ -44,7 +44,7 @@ Results from tools are labelled untrusted so a client model treats them as data.
 
 1. In the web app, open **Settings → API tokens**, create a token with the scopes you want, copy it (it is
    shown once).
-2. Configure the client to start the server over stdio. Claude Desktop (`claude_desktop_config.json`):
+2. Configure the client to start the server over stdio. Most desktop clients take an `mcpServers` entry like this:
 
 ```json
 {
@@ -82,5 +82,5 @@ proposal: {"approval_id": "6e677628-…", "status": "pending"}
 create before approval -> approval_not_granted (expected: approval_not_granted)
 ```
 
-Not yet tried with a desktop client such as Claude Desktop; the stdio transport it uses is the one exercised
+Not yet tried with a desktop client; the stdio transport it uses is the one exercised
 above.
