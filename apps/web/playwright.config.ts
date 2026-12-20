@@ -1,3 +1,4 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 /**
@@ -6,9 +7,13 @@ import { defineConfig, devices } from "@playwright/test";
  */
 const API_PORT = 8100;
 const WEB_PORT = 3100;
-const root = "../..";
-const venvBin = process.platform === "win32" ? "../../.venv/Scripts" : "../../.venv/bin";
+const root = path.resolve(__dirname, "../..");
+// Absolute, quoted executable paths so the same command works in sh and in cmd.exe on Windows.
+const venvBin = path.join(root, ".venv", process.platform === "win32" ? "Scripts" : "bin");
+const exe = (name: string) => `"${path.join(venvBin, name)}"`;
 // Use 127.0.0.1 rather than localhost to avoid dual-stack IPv6 fallback stalls on cold DB pool connections.
+// Against the Docker database from infra/docker-compose.yml, set
+// E2E_DATABASE_URL=postgresql+psycopg://copilot:copilot@127.0.0.1:5433/copilot_e2e
 const db = process.env.E2E_DATABASE_URL ?? "postgresql+psycopg://copilot:copilot@127.0.0.1:5432/copilot_e2e";
 
 export default defineConfig({
@@ -23,7 +28,8 @@ export default defineConfig({
   projects: [{ name: "chrome", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL ?? "chrome", viewport: { width: 1440, height: 1000 } } }],
   webServer: [
     {
-      command: `cd ${root}/services/api && ${venvBin}/alembic upgrade head && ${venvBin}/copilot-api serve --port ${API_PORT}`,
+      command: `${exe("alembic")} upgrade head && ${exe("copilot-api")} serve --port ${API_PORT}`,
+      cwd: path.join(root, "services", "api"),
       url: `http://127.0.0.1:${API_PORT}/health/ready`,
       env: { APP_ENV: "test", DATABASE_URL: db, RATE_LIMIT_PER_MINUTE: "500", WORKFLOW_RATE_LIMIT_PER_HOUR: "500", MAX_CONCURRENT_WORKFLOWS_PER_USER: "5", REGISTRATIONS_PER_HOUR_PER_IP: "500", LOG_LEVEL: "WARNING" },
       reuseExistingServer: false,

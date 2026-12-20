@@ -27,6 +27,7 @@ import sys
 import time
 from typing import Any
 
+from copilot_api import aio
 from copilot_api.llm.pricing import PRICES_PER_M
 
 from evals.run_evals import (
@@ -126,12 +127,12 @@ async def main() -> int:
     report = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": model,
               "max_usd": args.max_usd, "projected_usd": round(projected, 6), "mock_dry_run": dry, "live": live}
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / "live-smoke.json").write_text(json.dumps(report, indent=1, default=str))
-    (REPORTS / "live-smoke.md").write_text(render(report))
+    (REPORTS / "live-smoke.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
+    (REPORTS / "live-smoke.md").write_text(render(report), encoding="utf-8")
     print(render(report))
     ok = live.get("status_final") == "completed" and all(x["status"] == "succeeded" for x in live["llm_calls"])
     return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(asyncio.run(main()))
+    raise SystemExit(aio.run(main()))

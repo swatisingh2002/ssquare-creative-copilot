@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+from copilot_api import aio
 from copilot_api.config import Settings
 from copilot_api.deps import build_deps
 from copilot_api.main import create_app
@@ -20,6 +21,11 @@ TEST_DB = os.environ.get("TEST_DATABASE_URL", "postgresql+psycopg://copilot:copi
 API_DIR = Path(__file__).resolve().parents[1]
 KEEP = {"alembic_version", "template_documents", "template_embeddings", "checkpoint_migrations"}
 CSRF = {"x-requested-with": "ssquare-copilot"}
+
+if aio.loop_factory() is not None:
+    # Windows: run every async test and fixture on the loop psycopg supports (see copilot_api.aio).
+    def pytest_asyncio_loop_factories(config, item):
+        return {"selector": aio.loop_factory()}
 
 
 def make_settings(**over) -> Settings:

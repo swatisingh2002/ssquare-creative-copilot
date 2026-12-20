@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import argparse
-import asyncio
+
+from . import aio
 
 
 def main() -> None:
@@ -19,9 +20,11 @@ def main() -> None:
 
         from .main import create_app
 
-        uvicorn.run(create_app(), host=args.host, port=args.port, proxy_headers=False)
+        config = uvicorn.Config(create_app(), host=args.host, port=args.port, proxy_headers=False)
+        # Server.serve() under aio.run instead of uvicorn.run, which picks the Proactor loop on Windows.
+        aio.run(uvicorn.Server(config).serve())
     elif args.cmd == "index":
-        asyncio.run(_index())
+        aio.run(_index())
 
 
 async def _index() -> None:

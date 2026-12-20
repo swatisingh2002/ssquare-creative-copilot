@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-import asyncio
 from logging.config import fileConfig
 
 from alembic import context
+from copilot_api import aio
 from copilot_api.config import get_settings
 from copilot_api.db import models  # noqa: F401  (registers tables)
 from copilot_api.db.base import Base
@@ -53,4 +53,4 @@ async def run_online() -> None:
 if context.is_offline_mode():
     run_offline()
 else:
-    asyncio.run(run_online())
+    aio.run(run_online())
