@@ -166,6 +166,12 @@ async def decide_approval(approval_id: str, body: ApprovalDecision, p: Principal
     if a0.run_id in deps.runner.tasks:
         raise HTTPException(409, {"code": "busy", "message": "The workflow is still running."})
     if body.decision == "request_changes":
+        # A template switch may only pick one of the templates this proposal recommended: any other id would build
+        # the draft from a template that retrieval never checked against the brief (format, page count).
+        offered = {r.get("template_id") for r in (a0.proposal.get("recommendations") or {}).get("recommendations", [])}
+        if body.selected_template_id is not None and body.selected_template_id not in offered:
+            raise HTTPException(422, {"code": "template_not_offered",
+                                      "message": "Choose one of the templates recommended for this proposal."})
         await ensure_budget(deps, p)
     try:
         async with deps.db.transaction() as s:

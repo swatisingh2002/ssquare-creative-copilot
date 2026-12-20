@@ -21,7 +21,7 @@ The API seeds the demo users and indexes the catalogue on startup.
 
 ```bash
 createdb copilot_test && psql -d copilot_test -c 'create extension vector'
-uv run pytest                              # 74 tests, real PostgreSQL
+uv run pytest                              # 86 tests, real PostgreSQL
 uv run ruff check .
 pnpm -r typecheck && pnpm test:web         # Vitest
 createdb copilot_e2e && psql -d copilot_e2e -c 'create extension vector'
