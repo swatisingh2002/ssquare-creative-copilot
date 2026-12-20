@@ -21,7 +21,7 @@ The API seeds the demo users and indexes the catalogue on startup.
 
 ```bash
 createdb copilot_test && psql -d copilot_test -c 'create extension vector'
-uv run pytest                              # 55 tests, real PostgreSQL
+uv run pytest                              # 74 tests, real PostgreSQL
 uv run ruff check .
 pnpm -r typecheck && pnpm test:web         # Vitest
 createdb copilot_e2e && psql -d copilot_e2e -c 'create extension vector'
@@ -30,6 +30,18 @@ uv run python -m evals.run_evals           # evaluation suites (database copilot
 ```
 
 Playwright uses the system Chrome (`channel: chrome`); set `PW_CHANNEL` to use another installed channel.
+
+### Windows
+
+The server, migrations, indexer, evals and tests all run on a selector event loop on Windows, which the async
+PostgreSQL driver needs (`copilot_api/aio.py`), so the commands above work unchanged in PowerShell. To run them
+against the Docker database (`infra/docker-compose.yml` publishes it on port 5433), point each suite at it:
+
+```powershell
+$env:TEST_DATABASE_URL = "postgresql+psycopg://copilot:copilot@127.0.0.1:5433/copilot_test"
+$env:EVAL_DATABASE_URL = "postgresql+psycopg://copilot:copilot@127.0.0.1:5433/copilot_eval"
+$env:E2E_DATABASE_URL  = "postgresql+psycopg://copilot:copilot@127.0.0.1:5433/copilot_e2e"
+```
 
 ## Docker
 

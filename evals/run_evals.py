@@ -28,6 +28,7 @@ from typing import Any
 from uuid import UUID
 
 import httpx
+from copilot_api import aio
 from copilot_api.agents.nodes import _feasible, _filters, ranking_pages, retrieval_query
 from copilot_api.config import Settings
 from copilot_api.db.models import EvaluationRun
@@ -74,7 +75,7 @@ THRESHOLDS = {
 
 
 def load(name: str) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in (DATA / f"{name}.jsonl").read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in (DATA / f"{name}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def git_sha() -> str | None:
@@ -621,8 +622,8 @@ async def main() -> int:
     report["verdicts"] = judge(metrics)
     report["passed"] = all(v["passed"] for v in report["verdicts"].values())
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / f"{args.out}.json").write_text(json.dumps(report, indent=2) + "\n")
-    (REPORTS / f"{args.out}.md").write_text(render_md(report))
+    (REPORTS / f"{args.out}.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (REPORTS / f"{args.out}.md").write_text(render_md(report), encoding="utf-8")
     eng = create_async_engine(EVAL_DB)
     async with eng.begin() as conn:
         for name, m in metrics.items():
@@ -638,4 +639,4 @@ async def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(asyncio.run(main()))
+    raise SystemExit(aio.run(main()))

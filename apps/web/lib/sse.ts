@@ -2,6 +2,10 @@
  * Resilient SSE client built on fetch, so it can send the Last-Event-ID header on reconnect and
  * validate each event against the versioned contract. Reconnects with backoff until the server
  * sends `event: end` or the caller aborts.
+ *
+ * The server writes a keepalive comment every 15 s, so a connection that delivers nothing for
+ * `idleTimeoutMs` is treated as dead (for example a half-open socket after a laptop wakes from
+ * sleep): the attempt is aborted and the stream resumes from the last event with Last-Event-ID.
  */
 import { WorkflowEvent } from "@ssquare/contracts";
 
@@ -54,23 +58,43 @@ export function abortableDelay(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
+export const DEFAULT_IDLE_TIMEOUT_MS = 45_000;
+
 export async function streamRunEvents(
   runId: string,
   cb: StreamCallbacks,
-  opts: { lastEventId?: string; signal: AbortSignal; fetchImpl?: typeof fetch; maxRetries?: number; baseDelayMs?: number },
+  opts: {
+    lastEventId?: string;
+    signal: AbortSignal;
+    fetchImpl?: typeof fetch;
+    maxRetries?: number;
+    baseDelayMs?: number;
+    idleTimeoutMs?: number;
+  },
 ): Promise<void> {
   const f = opts.fetchImpl ?? fetch;
+  const idleMs = opts.idleTimeoutMs ?? DEFAULT_IDLE_TIMEOUT_MS;
   let last = opts.lastEventId;
   let attempt = 0;
   const max = opts.maxRetries ?? 8;
   while (!opts.signal.aborted) {
     cb.onStatus?.(attempt === 0 ? "connecting" : "reconnecting");
     let ended = false;
+    // One controller per attempt: aborted by the caller's signal, or by the idle watchdog.
+    const attemptCtl = new AbortController();
+    const forwardAbort = () => attemptCtl.abort();
+    opts.signal.addEventListener("abort", forwardAbort, { once: true });
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    const armWatchdog = () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => attemptCtl.abort(), idleMs);
+    };
+    armWatchdog();
     try {
       const res = await f(`/api/v1/runs/${runId}/events`, {
         headers: { accept: "text/event-stream", ...(last ? { "last-event-id": last } : {}) },
         credentials: "same-origin",
-        signal: opts.signal,
+        signal: attemptCtl.signal,
       });
       if (res.status === 401 || res.status === 404) {
         cb.onStatus?.("closed");
@@ -85,6 +109,7 @@ export async function streamRunEvents(
       for (;;) {
         const { value, done } = await reader.read();
         if (done) break;
+        armWatchdog();
         buf += dec.decode(value, { stream: true });
         const { frames, rest } = parseSse(buf);
         buf = rest;
@@ -111,6 +136,9 @@ export async function streamRunEvents(
     } catch (e) {
       if (opts.signal.aborted) break;
       void e;
+    } finally {
+      clearTimeout(idleTimer);
+      opts.signal.removeEventListener("abort", forwardAbort);
     }
     if (ended || opts.signal.aborted) break;
     attempt += 1;
