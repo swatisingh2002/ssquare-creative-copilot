@@ -11,6 +11,11 @@ PRICES_PER_M: dict[str, tuple[float, float]] = {
     "gpt-5.4-mini": (0.75, 4.50),
     "text-embedding-3-small": (0.02, 0.0),
 }
+# Free real models (local testing only). Groq's free plan has no billing at all, and an Ollama model runs on this
+# machine, so both cost $0; the daily token budget still applies. Groq: only models with strict json_schema support
+# (console.groq.com/docs/structured-outputs, checked 2026-12-20).
+GROQ_FREE_MODELS = frozenset({"openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"})
+
 # The model the mock stands in for, used for "projected cost if run live" in eval reports.
 PROJECTION_MODEL = "gpt-4.1-mini"
 

@@ -21,7 +21,7 @@ The API seeds the demo users and indexes the catalogue on startup.
 
 ```bash
 createdb copilot_test && psql -d copilot_test -c 'create extension vector'
-uv run pytest                              # 92 tests, real PostgreSQL
+uv run pytest                              # 113 tests, real PostgreSQL
 uv run ruff check .
 pnpm -r typecheck && pnpm test:web         # Vitest
 createdb copilot_e2e && psql -d copilot_e2e -c 'create extension vector'
@@ -132,6 +132,35 @@ OpenAI dashboard too. This is a paid change and should be a deliberate decision.
   (about $0.01 projected for `gpt-4.1-mini`). It writes `evals/reports/live-smoke.md`.
 * Then the full evals: `LLM_PROVIDER=openai uv run python -m evals.run_evals --out live --allow-spend`.
 
+### Free real models for local testing
+
+Two free options run the real workflow with a real model, at no cost. Both are for local testing only: the API
+refuses them when `APP_ENV=production`, and the mock stays the default.
+
+| | Ollama | Groq free plan |
+|---|---|---|
+| Where the model runs | On this computer | Groq's servers |
+| Setup | Install Ollama, then `ollama pull qwen3:8b` (about 5 GB; `qwen3:4b` needs less memory) | Free key from console.groq.com, no card |
+| `.env` | `LLM_PROVIDER=ollama` | `LLM_PROVIDER=groq`, `GROQ_API_KEY=…` |
+| Limits | Your machine's speed; slow on a CPU | 10 requests a minute, 100 a day, 8K tokens a minute (console.groq.com/docs/rate-limits). One carousel run makes about 7 model calls, so roughly one run a minute and about 14 a day |
+| Data | Stays on this computer | Prompts go to Groq; use demo content only |
+
+* Both use the same Responses API path as OpenAI with JSON-schema structured output, and every reply is still
+  validated against the Pydantic models and retried with the errors on a validation failure.
+* `GROQ_MODEL` must be one of the models with structured outputs: `openai/gpt-oss-20b` (default),
+  `openai/gpt-oss-120b` or `qwen/qwen3.8-27b`. The gpt-oss models are asked for low reasoning effort, so each step
+  stays inside the free plan's tokens per minute. Ollama's thinking mode is turned off for speed.
+* Free models cost $0 in the usage records, so the daily cost budget never stops them; the token budget still does.
+* A Groq 429 with a short `Retry-After` (10 s or less) is waited out up to twice. A longer one fails the step with
+  "The groq free plan limit was reached. Try again in about N s." Nothing is billed: the free plan has no card.
+* With Ollama on a CPU, raise `LLM_TIMEOUT_S`, `NODE_TIMEOUT_S` and `WORKFLOW_TIMEOUT_S` (for example 180, 240 and
+  900). If Ollama is not running, the run fails with "Could not reach the ollama model server. Is Ollama running?";
+  a missing model gives the `ollama pull` command.
+* One request through the whole workflow, with no spending flags: `uv run python -m evals.live_smoke` with
+  `LLM_PROVIDER` set in `.env`. It writes `evals/reports/free-smoke.md` and `.json` (git-ignored).
+* The MCP server's tools call the Copilot API, and only the chat workflow uses the model. Template search, template
+  details and drafts through MCP work the same with any `LLM_PROVIDER`.
+
 ## Environment variables
 
 See `.env.example` for the full list with safe local values. The important ones:
@@ -143,7 +172,10 @@ See `.env.example` for the full list with safe local values. The important ones:
 | `SESSION_SECRET` | dev value | 32+ random characters in production |
 | `COOKIE_SECURE` | `false` | `true` behind HTTPS |
 | `CORS_ORIGINS` | `["http://localhost:3000"]` | JSON list |
-| `LLM_PROVIDER` / `OPENAI_API_KEY` / `OPENAI_MODEL` | `mock` / none / `gpt-4.1-mini` | |
+| `LLM_PROVIDER` / `OPENAI_API_KEY` / `OPENAI_MODEL` | `mock` / none / `gpt-4.1-mini` | `ollama` and `groq` are free, local testing only |
+| `OLLAMA_BASE_URL` / `OLLAMA_MODEL` | `http://127.0.0.1:11434/v1` / `qwen3:8b` | |
+| `GROQ_API_KEY` / `GROQ_MODEL` | none / `openai/gpt-oss-20b` | key in your local `.env` only |
+| `LLM_MAX_OUTPUT_TOKENS` | `2000` | 256 to 16000 |
 | `EMBEDDING_PROVIDER` | `hash` | `openai` uses `text-embedding-3-small` at 384 dimensions |
 | `SSQUARE_ADAPTER` / `SSQUARE_API_BASE_URL` | `mock` | `api` needs a base URL |
 | `ALLOW_REGISTRATION`, `ALLOW_GUEST_SESSIONS`, `GUEST_TTL_HOURS` | `true`, `true`, `24` | |

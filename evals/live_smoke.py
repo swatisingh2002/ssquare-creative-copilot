@@ -12,6 +12,12 @@ the user's daily cost budget, so the API refuses further work once it is reached
     LLM_PROVIDER=openai OPENAI_API_KEY=... OPENAI_MODEL=gpt-4.1-mini \\
         uv run python -m evals.live_smoke --allow-spend --max-usd 0.25
 
+Free real models need no spending flags, because they cannot cost anything: LLM_PROVIDER=ollama (a model on this
+machine) or LLM_PROVIDER=groq with GROQ_API_KEY (Groq's free plan). Those runs write evals/reports/free-smoke.md
+and .json instead:
+
+    LLM_PROVIDER=ollama OLLAMA_MODEL=qwen3:8b uv run python -m evals.live_smoke
+
 Writes evals/reports/live-smoke.md and .json. Embeddings stay on the free hash model unless EMBEDDING_PROVIDER says
 otherwise. Uses the eval database (copilot_eval), which it clears first.
 """
@@ -54,17 +60,18 @@ async def trace(c, run_id: str) -> dict[str, Any]:
 
 async def journey(settings) -> dict[str, Any]:
     """Request → proposal → approve → mock draft. Returns the run's status and every model call it made."""
+    # A local model on a CPU can take minutes per step, so wait as long as the workflow itself may run.
+    wait_s = max(60.0, settings.workflow_timeout_s + 30)
     async with app_client(settings) as c:
         await login(c)
-        _, run, ms = await start(c, REQUEST)
+        _, run, ms = await start(c, REQUEST, timeout=wait_s)
         out: dict[str, Any] = {"status_after_request": run["status"], "request_ms": round(ms)}
         approvals = await pending(c)
         if run["status"] == "awaiting_approval" and approvals:
             r = await decide(c, approvals[0], "approve")
             out["approve_http"] = r.status_code
-            for _ in range(600):
-                if not c.deps.runner.tasks:  # type: ignore[attr-defined]
-                    break
+            deadline = time.monotonic() + wait_s
+            while c.deps.runner.tasks and time.monotonic() < deadline:  # type: ignore[attr-defined]
                 await asyncio.sleep(0.1)
             out["status_final"] = (await c.get(f"/api/v1/runs/{run['id']}")).json()["status"]
             out["drafts_created"] = len(await projects(c))
@@ -78,9 +85,12 @@ async def journey(settings) -> dict[str, Any]:
 
 def render(report: dict[str, Any]) -> str:
     live = report["live"]
+    free = report.get("free_provider")
     lines = [
         "# Live-model smoke test", "",
-        f"Generated {report['generated_at']} · model `{report['model']}` · cap ${report['max_usd']:.2f}", "",
+        f"Generated {report['generated_at']} · model `{report['model']}` · "
+        + (f"free provider `{free}`, $0" if free else f"cap ${report['max_usd']:.2f}"), "",
+        "* Free provider: no money can be spent." if free else
         f"* Projected cost (mock tokens × {SAFETY_FACTOR}): ${report['projected_usd']:.4f}",
         f"* Status after the request: `{live['status_after_request']}`; final status: "
         f"`{live.get('status_final', 'n/a')}`; drafts created: {live.get('drafts_created', 0)}",
@@ -102,8 +112,18 @@ async def main() -> int:
     args = ap.parse_args()
 
     live_settings = eval_settings()
+    env = {**os.environ, "DATABASE_URL": EVAL_DB}
+    if live_settings.llm_provider in ("ollama", "groq"):
+        prov = live_settings.llm_provider
+        model = live_settings.ollama_model if prov == "ollama" else live_settings.groq_model
+        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=API_DIR, env=env, check=True,
+                       capture_output=True)
+        live = await journey(live_settings)
+        report = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": model,
+                  "free_provider": prov, "max_usd": 0.0, "projected_usd": 0.0, "live": live}
+        return write_report(report, "free-smoke")
     if live_settings.llm_provider != "openai":
-        print("Set LLM_PROVIDER=openai (and OPENAI_API_KEY) to run the live smoke test.", file=sys.stderr)
+        print("Set LLM_PROVIDER=ollama, groq or openai to run the live smoke test.", file=sys.stderr)
         return 2
     if not args.allow_spend or args.max_usd is None or args.max_usd <= 0:
         print("This run calls a paid API. Pass --allow-spend and --max-usd <dollars> to confirm the budget.",
@@ -112,7 +132,6 @@ async def main() -> int:
     model = live_settings.openai_model
     pin, pout = PRICES_PER_M[model]  # Settings already refuses a model without a price
 
-    env = {**os.environ, "DATABASE_URL": EVAL_DB}
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=API_DIR, env=env, check=True,
                    capture_output=True)
 
@@ -126,9 +145,14 @@ async def main() -> int:
     live = await journey(eval_settings(daily_cost_budget_usd_per_user=args.max_usd))
     report = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": model,
               "max_usd": args.max_usd, "projected_usd": round(projected, 6), "mock_dry_run": dry, "live": live}
+    return write_report(report, "live-smoke")
+
+
+def write_report(report: dict[str, Any], name: str) -> int:
+    live = report["live"]
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / "live-smoke.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
-    (REPORTS / "live-smoke.md").write_text(render(report), encoding="utf-8")
+    (REPORTS / f"{name}.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
+    (REPORTS / f"{name}.md").write_text(render(report), encoding="utf-8")
     print(render(report))
     ok = live.get("status_final") == "completed" and all(x["status"] == "succeeded" for x in live["llm_calls"])
     return 0 if ok else 1

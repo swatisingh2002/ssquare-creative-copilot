@@ -29,7 +29,9 @@ if aio.loop_factory() is not None:
 
 
 def make_settings(**over) -> Settings:
-    base = dict(app_env="test", database_url=TEST_DB, rate_limit_per_minute=1000, workflow_rate_limit_per_hour=1000,
+    # The tests always run on the mock model, whatever LLM_PROVIDER a developer's .env selects for manual testing.
+    base = dict(app_env="test", database_url=TEST_DB, llm_provider="mock", embedding_provider="hash",
+                rate_limit_per_minute=1000, workflow_rate_limit_per_hour=1000,
                 daily_token_budget_per_user=10_000_000, daily_cost_budget_usd_per_user=100.0,
                 max_concurrent_workflows_per_user=10, seed_demo_users=True, node_timeout_s=10,
                 workflow_timeout_s=30, llm_timeout_s=2)

@@ -31,7 +31,7 @@ export default defineConfig({
       command: `${exe("alembic")} upgrade head && ${exe("copilot-api")} serve --port ${API_PORT}`,
       cwd: path.join(root, "services", "api"),
       url: `http://127.0.0.1:${API_PORT}/health/ready`,
-      env: { APP_ENV: "test", DATABASE_URL: db, RATE_LIMIT_PER_MINUTE: "500", WORKFLOW_RATE_LIMIT_PER_HOUR: "500", MAX_CONCURRENT_WORKFLOWS_PER_USER: "5", REGISTRATIONS_PER_HOUR_PER_IP: "500", LOG_LEVEL: "WARNING" },
+      env: { APP_ENV: "test", DATABASE_URL: db, LLM_PROVIDER: "mock", EMBEDDING_PROVIDER: "hash", RATE_LIMIT_PER_MINUTE: "500", WORKFLOW_RATE_LIMIT_PER_HOUR: "500", MAX_CONCURRENT_WORKFLOWS_PER_USER: "5", REGISTRATIONS_PER_HOUR_PER_IP: "500", LOG_LEVEL: "WARNING" },
       reuseExistingServer: false,
       timeout: 120_000,
     },

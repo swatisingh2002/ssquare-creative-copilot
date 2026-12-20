@@ -59,7 +59,12 @@ def build_deps(settings: Settings, provider: LLMProvider | None = None, embedder
         if settings.llm_provider == "openai":
             from .llm.openai_provider import OpenAIProvider
 
-            provider = OpenAIProvider(settings.openai_api_key.get_secret_value(), settings.openai_model)
+            provider = OpenAIProvider(settings.openai_api_key.get_secret_value(), settings.openai_model,
+                                      settings.llm_max_output_tokens)
+        elif settings.llm_provider in ("ollama", "groq"):
+            from .llm.openai_provider import free_provider
+
+            provider = free_provider(settings)
         else:
             provider = MockLLMProvider()
     if embedder is None:
