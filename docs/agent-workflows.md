@@ -86,6 +86,8 @@ ends. Resuming goes through dedicated endpoints only:
 
 * `POST /runs/{id}/input` with answers to the clarifying questions.
 * `POST /approvals/{id}/decision` with `approve`, `reject` or `request_changes` and the proposal version.
+  A change request may switch template with `selected_template_id`, but only to one of the templates that
+  proposal recommended; any other id is refused with 422 `template_not_offered` and the proposal stays pending.
 * A chat message while a proposal is pending is treated as a change request (a new proposal version), except
   approval words ("yes", "approve it"), which are ignored with a visible note and an audit record.
 

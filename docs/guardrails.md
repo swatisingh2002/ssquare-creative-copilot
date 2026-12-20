@@ -24,6 +24,8 @@ allow-listed and authorised in code, and every write needs a human approval that
   action parameters. The executor recomputes the hash before running.
 * Approve, reject, request changes and reissue only go through `POST /approvals/{id}/decision` (and
   `/reissue`) from a signed-in web session. Approval words in chat are ignored and audited.
+* A template switch on a change request is limited to the templates retrieval recommended for that proposal, so
+  a draft is never built from a template that was not checked against the brief.
 * Pending approvals expire after `APPROVAL_TTL_MINUTES` (30); an approved one must execute within 10 minutes;
   an expired proposal can be reissued as a new version.
 * Execution is idempotent (`approval:<id>` key, unique index, row lock): a double click or a replay returns the
