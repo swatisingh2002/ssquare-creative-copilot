@@ -17,6 +17,10 @@ from ..guardrails.redaction import redact
 from ..schemas.events import EVENT_SCHEMA_VERSION, EVENT_TYPES, WorkflowEvent
 
 TERMINAL = {"completed", "failed", "rejected", "cancelled"}
+TERMINAL_EVENTS = {"workflow_completed", "workflow_failed"}
+# The runner writes a run's final status just before it emits the closing event, so a stream that sees a
+# terminal status waits this long for that event before it ends.
+CLOSING_GRACE_S = 5.0
 
 
 def to_event(row: EventRow) -> WorkflowEvent:
@@ -55,24 +59,34 @@ class EventBus:
                      max_idle_s: float = 300.0) -> AsyncIterator[WorkflowEvent | None]:
         """Yields events after `after_seq`; yields None as a heartbeat. Ends when the run is terminal."""
         last = after_seq
+        last_type: str | None = None
         idle = 0.0
+        grace = 0.0
         while True:
             waiter = asyncio.Event()
             self._waiters[run_id].add(waiter)
             try:
                 events = await self.history(run_id, last)
                 for ev in events:
-                    last = ev.seq
+                    last, last_type = ev.seq, ev.type
                     yield ev
                 if events:
                     idle = 0.0
                 async with self.db.session() as s:
                     status = (await s.execute(select(WorkflowRun.status).where(WorkflowRun.id == run_id))).scalar_one()
-                if status in TERMINAL and not events:
+                    closing = status in TERMINAL and not events
+                    if closing and last_type is None:
+                        last_type = (await s.execute(select(EventRow.event_type).where(EventRow.run_id == run_id)
+                                                     .order_by(EventRow.seq.desc()).limit(1))).scalar_one_or_none()
+                if closing and (last_type in TERMINAL_EVENTS or status == "cancelled" or grace >= CLOSING_GRACE_S):
                     return
+                wait_s = 0.5 if closing else heartbeat_s
                 try:
-                    await asyncio.wait_for(waiter.wait(), timeout=heartbeat_s)
+                    await asyncio.wait_for(waiter.wait(), timeout=wait_s)
                 except TimeoutError:
+                    if closing:
+                        grace += wait_s
+                        continue
                     idle += heartbeat_s
                     if idle >= max_idle_s:
                         return

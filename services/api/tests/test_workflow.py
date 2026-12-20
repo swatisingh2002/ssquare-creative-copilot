@@ -234,3 +234,28 @@ async def test_unstated_slide_count_follows_template(client):
 
     pages = template_by_id(snap["selected_template_id"]).page_count
     assert len(snap["content"]["slides"]) == pages == snap["brief"]["slide_count"]
+
+
+async def test_stream_waits_for_the_closing_event_after_a_terminal_status(client):
+    """The runner writes the final status just before it emits the closing event. A live stream that reads the
+    status in between must still deliver that event instead of ending early."""
+    import asyncio
+
+    from copilot_api.db.models import WorkflowRun
+
+    await login(client)
+    run = await send(client, await new_conversation(client), GOA)
+    rid = UUID(run["id"])
+    deps = client.deps
+    last = max(e["seq"] for e in await events(client, run["id"]))
+    async with deps.db.transaction() as s:
+        await s.execute(update(WorkflowRun).where(WorkflowRun.id == rid).values(status="failed"))
+
+    async def emit_late() -> None:
+        await asyncio.sleep(1.0)
+        await deps.bus.emit(rid, "workflow_failed", {"error": "late", "retryable": True})
+
+    task = asyncio.create_task(emit_late())
+    seen = [ev.type async for ev in deps.bus.stream(rid, last) if ev is not None]
+    await task
+    assert seen == ["workflow_failed"]

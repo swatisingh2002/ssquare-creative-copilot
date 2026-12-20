@@ -216,8 +216,9 @@ def salient_terms(message: str, limit: int = 12) -> list[str]:
 
 
 def retrieval_query(b: CreativeBrief, message: str | None = None) -> str:
+    # The format (post, story, carousel, collage) is not a search term: the filters and the reranker already
+    # handle it. As words it matched every template tagged "instagram" or "post" and pushed topical ones down.
     parts = [b.topic, b.occasion, b.location, " ".join(b.preferred_styles), " ".join(b.mood_keywords),
-             "instagram " + b.content_format if b.content_format != "unknown" else None,
              "photo" if b.uses_own_photos else None]
     if message:
         parts.append(" ".join(salient_terms(message)))

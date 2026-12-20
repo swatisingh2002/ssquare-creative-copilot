@@ -36,7 +36,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.13"
-      - run: uv sync --frozen
+      - run: uv sync --frozen --all-packages
       - name: Lint
         run: uv run ruff check .
       - name: Create databases
@@ -94,7 +94,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.13"
-      - run: uv sync --frozen
+      - run: uv sync --frozen --all-packages
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
