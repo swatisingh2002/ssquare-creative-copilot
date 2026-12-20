@@ -43,9 +43,14 @@ export default function Workspace() {
     if (["awaiting_approval", "awaiting_input", "completed", "failed", "rejected"].includes(view.status)) void load();
   }, [view.status, view.lastSeq, load]);
 
+  // Show the slides once when a proposal is ready; after that the user's tab choice wins.
+  const [autoOpened, setAutoOpened] = useState(false);
   useEffect(() => {
-    if (view.content && tab === "Brief" && view.status === "awaiting_approval") setTab("Content");
-  }, [view.content, view.status, tab]);
+    if (!autoOpened && view.content && view.status === "awaiting_approval") {
+      setAutoOpened(true);
+      setTab("Content");
+    }
+  }, [view.content, view.status, autoOpened]);
 
   async function send(text: string) {
     setErr(null);
