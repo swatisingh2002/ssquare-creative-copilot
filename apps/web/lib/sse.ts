@@ -39,6 +39,21 @@ export type StreamCallbacks = {
   onInvalid?: (raw: string) => void;
 };
 
+export function abortableDelay(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 export async function streamRunEvents(
   runId: string,
   cb: StreamCallbacks,
@@ -101,7 +116,7 @@ export async function streamRunEvents(
     attempt += 1;
     if (attempt > max) break;
     const delay = Math.min((opts.baseDelayMs ?? 500) * 2 ** (attempt - 1), 8000);
-    await new Promise((r) => setTimeout(r, delay));
+    await abortableDelay(delay, opts.signal);
   }
-  cb.onStatus?.("closed");
+  if (!opts.signal.aborted) cb.onStatus?.("closed");
 }

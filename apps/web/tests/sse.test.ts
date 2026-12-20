@@ -53,4 +53,23 @@ describe("streamRunEvents", () => {
     await streamRunEvents("r", { onEvent: () => {} }, { signal: new AbortController().signal, fetchImpl });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
+
+  it("stops immediately when aborted during retry backoff without emitting stale closed status", async () => {
+    const ctl = new AbortController();
+    const statuses: string[] = [];
+    const fetchImpl = vi.fn(async () => {
+      throw new Error("connection reset");
+    });
+    const t0 = Date.now();
+    const p = streamRunEvents(
+      "r",
+      { onEvent: () => {}, onStatus: (s) => statuses.push(s) },
+      { signal: ctl.signal, fetchImpl: fetchImpl as unknown as typeof fetch, baseDelayMs: 5_000 },
+    );
+    await new Promise((r) => setTimeout(r, 20));
+    ctl.abort();
+    await p;
+    expect(Date.now() - t0).toBeLessThan(1_000);
+    expect(statuses).not.toContain("closed");
+  });
 });
