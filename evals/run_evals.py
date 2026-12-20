@@ -137,13 +137,14 @@ async def wait_run(c: httpx.AsyncClient, run_id: str, timeout: float = 60) -> di
     return (await c.get(f"/api/v1/runs/{run_id}")).json()
 
 
-async def start(c: httpx.AsyncClient, message: str, cid: str | None = None) -> tuple[str, dict, float]:
+async def start(c: httpx.AsyncClient, message: str, cid: str | None = None,
+                timeout: float = 60) -> tuple[str, dict, float]:
     if cid is None:
         cid = (await c.post("/api/v1/conversations", json={})).json()["id"]
     t0 = time.perf_counter()
     r = await c.post(f"/api/v1/conversations/{cid}/messages", json={"content": message})
     r.raise_for_status()
-    run = await wait_run(c, r.json()["run"]["id"])
+    run = await wait_run(c, r.json()["run"]["id"], timeout)
     return cid, run, (time.perf_counter() - t0) * 1000
 
 
@@ -586,8 +587,8 @@ async def main() -> int:
     suites = args.suite or list(SUITES)
     settings = eval_settings()
     if settings.llm_provider != "mock" and not args.allow_spend:
-        print("LLM_PROVIDER is not 'mock': this run would call a paid API. Re-run with --allow-spend.",
-              file=sys.stderr)
+        print("LLM_PROVIDER is not 'mock': this run would call a real model (a paid API, or a free plan's quota). "
+              "Re-run with --allow-spend.", file=sys.stderr)
         return 2
     env = {**os.environ, "DATABASE_URL": EVAL_DB}
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=API_DIR, env=env, check=True,

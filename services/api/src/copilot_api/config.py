@@ -20,15 +20,21 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     cors_origins: list[str] = ["http://localhost:3000"]
 
-    # Models. "mock" is deterministic and free; "openai" needs OPENAI_API_KEY and explicit opt-in.
-    llm_provider: Literal["mock", "openai"] = "mock"
+    # Models. "mock" is deterministic and free; "openai" needs OPENAI_API_KEY and explicit opt-in (paid).
+    # "ollama" (a model on this machine) and "groq" (Groq's free plan) are free real models for local testing only.
+    llm_provider: Literal["mock", "openai", "ollama", "groq"] = "mock"
     embedding_provider: Literal["hash", "openai"] = "hash"
     openai_api_key: SecretStr | None = None
     openai_model: str = "gpt-4.1-mini"
     openai_embedding_model: str = "text-embedding-3-small"
     embedding_dim: int = 384
+    ollama_base_url: str = "http://127.0.0.1:11434/v1"
+    ollama_model: str = "qwen3:8b"
+    groq_api_key: SecretStr | None = None
+    groq_model: str = "openai/gpt-oss-20b"
     llm_timeout_s: float = 30.0
     llm_max_retries: int = 2
+    llm_max_output_tokens: int = Field(default=2000, ge=256, le=16_000)
 
     # ssquare studio integration
     ssquare_adapter: Literal["mock", "api"] = "mock"
@@ -80,6 +86,17 @@ class Settings(BaseSettings):
             raise ValueError(f"OPENAI_MODEL={self.openai_model} has no price in llm/pricing.py; add it first")
         if self.embedding_provider == "openai" and self.openai_embedding_model not in PRICES_PER_M:
             raise ValueError(f"OPENAI_EMBEDDING_MODEL={self.openai_embedding_model} has no price in llm/pricing.py")
+        if self.llm_provider == "groq":
+            from .llm.pricing import GROQ_FREE_MODELS
+
+            if not self.groq_api_key or not self.groq_api_key.get_secret_value().strip():
+                raise ValueError("LLM_PROVIDER=groq requires GROQ_API_KEY (free key from console.groq.com)")
+            if self.groq_model not in GROQ_FREE_MODELS:
+                raise ValueError(f"GROQ_MODEL={self.groq_model} is not one of the free structured-output models: "
+                                 f"{', '.join(sorted(GROQ_FREE_MODELS))}")
+        if self.llm_provider in ("ollama", "groq") and self.app_env == "production":
+            # Ollama needs a model on the same machine; a Groq key is a developer's personal free key.
+            raise ValueError(f"LLM_PROVIDER={self.llm_provider} is for local testing only, not production")
         if self.ssquare_adapter == "api" and not self.ssquare_api_base_url:
             raise ValueError("SSQUARE_ADAPTER=api requires SSQUARE_API_BASE_URL")
         if self.app_env == "production":
