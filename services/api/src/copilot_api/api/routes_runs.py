@@ -11,12 +11,24 @@ from ..approvals.service import ApprovalError, approval_view, decide, expire_due
 from ..auth.principal import Principal
 from ..db.models import Approval, LlmCall, ToolExecution, WorkflowRun
 from ..deps import AppDeps
+from ..guardrails.limits import BudgetExceeded, check_budget
 from ..schemas.api import RunOut
 from ..schemas.creative import ApprovalDecision, ClarificationAnswer
 from ..services.audit import audit
 from .deps import as_uuid, get_deps, get_principal, require_web
 
 router = APIRouter(prefix="/api/v1", tags=["workflows"])
+
+
+async def ensure_budget(deps: AppDeps, p: Principal) -> None:
+    """Every step that runs the model again (clarification answers, retries, requested changes) is held to the same
+    daily token and cost budget as a new message."""
+    st = deps.settings
+    async with deps.db.session() as s:
+        try:
+            await check_budget(s, p.user_id, st.daily_token_budget_per_user, st.daily_cost_budget_usd_per_user)
+        except BudgetExceeded as e:
+            raise HTTPException(429, {"code": "budget_exceeded", "message": str(e)}) from e
 
 
 async def owned_run(deps: AppDeps, p: Principal, run_id: str) -> WorkflowRun:
@@ -75,6 +87,7 @@ async def answer_clarification(run_id: str, body: ClarificationAnswer, p: Princi
     run = await owned_run(deps, p, run_id)
     if run.status != "awaiting_input":
         raise HTTPException(409, {"code": "not_awaiting_input", "message": "This workflow is not waiting for input."})
+    await ensure_budget(deps, p)
     await deps.add_message(run.conversation_id, p.user_id, "user", "; ".join(body.answers.values())[:2000], run.id)
     await deps.runner.resume(run.id, body.answers)
     return await owned_run(deps, p, run_id)
@@ -83,6 +96,7 @@ async def answer_clarification(run_id: str, body: ClarificationAnswer, p: Princi
 @router.post("/runs/{run_id}/retry", response_model=RunOut)
 async def retry_run(run_id: str, p: Principal = Depends(require_web), deps: AppDeps = Depends(get_deps)):
     run = await owned_run(deps, p, run_id)
+    await ensure_budget(deps, p)
     try:
         await deps.runner.retry(run.id)
     except RunnerError as e:
@@ -151,6 +165,8 @@ async def decide_approval(approval_id: str, body: ApprovalDecision, p: Principal
         raise HTTPException(404, {"code": "not_found", "message": "Approval not found."})
     if a0.run_id in deps.runner.tasks:
         raise HTTPException(409, {"code": "busy", "message": "The workflow is still running."})
+    if body.decision == "request_changes":
+        await ensure_budget(deps, p)
     try:
         async with deps.db.transaction() as s:
             a = await decide(s, approval_id=a0.id, user_id=p.user_id, decision=body.decision,

@@ -96,6 +96,12 @@ async def send_message(conversation_id: str, body: MessageIn, p: Principal = Dep
             WorkflowRun.status.in_(("awaiting_input", "awaiting_approval")), WorkflowRun.intent != "mcp_proposal")
             .order_by(WorkflowRun.created_at.desc()))).scalars().first()
     if paused is not None and paused.id not in deps.runner.tasks:
+        # Answering a question or asking for changes runs the model again: same daily budget as a new message.
+        async with deps.db.session() as s:
+            try:
+                await check_budget(s, p.user_id, st.daily_token_budget_per_user, st.daily_cost_budget_usd_per_user)
+            except BudgetExceeded as e:
+                raise HTTPException(429, {"code": "budget_exceeded", "message": str(e)}) from e
         msg = await deps.add_message(conv.id, p.user_id, "user", body.content, paused.id)
         if paused.status == "awaiting_input":
             await deps.runner.resume(paused.id, {"free_text": body.content[:500]})
