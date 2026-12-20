@@ -20,9 +20,12 @@ def main() -> None:
 
         from .main import create_app
 
-        config = uvicorn.Config(create_app(), host=args.host, port=args.port, proxy_headers=False)
-        # Server.serve() under aio.run instead of uvicorn.run, which picks the Proactor loop on Windows.
-        aio.run(uvicorn.Server(config).serve())
+        server = uvicorn.Server(uvicorn.Config(create_app(), host=args.host, port=args.port, proxy_headers=False))
+        if aio.loop_factory() is None:
+            server.run()  # uvicorn's own loop choice (uvloop when installed), as uvicorn.run does
+        else:
+            # uvicorn picks the Proactor loop on Windows, which psycopg cannot use.
+            aio.run(server.serve())
     elif args.cmd == "index":
         aio.run(_index())
 
