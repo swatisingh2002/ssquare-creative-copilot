@@ -3,12 +3,17 @@
  * responses through unbuffered, and forwards only an allow-list of headers.
  */
 import type { NextRequest } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
+// The browser's IP for the API's per-IP limits: the X-Forwarded-For entry appended by this app's own load
+// balancer (TRUSTED_PROXY_HOPS from the right). Sent only with PROXY_SHARED_SECRET, which the API checks.
+const PROXY_SECRET = process.env.PROXY_SHARED_SECRET ?? "";
+const HOPS = Number(process.env.TRUSTED_PROXY_HOPS ?? "0");
 const FORWARD = ["content-type", "cookie", "x-requested-with", "last-event-id", "accept", "user-agent", "authorization"];
 
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
@@ -20,8 +25,11 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
     const v = req.headers.get(h);
     if (v) headers.set(h, v);
   }
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) headers.set("x-forwarded-for", fwd);
+  const ip = clientIp(req.headers.get("x-forwarded-for"), HOPS);
+  if (PROXY_SECRET && ip) {
+    headers.set("x-copilot-client-ip", ip);
+    headers.set("x-copilot-proxy-secret", PROXY_SECRET);
+  }
   const init: RequestInit & { duplex?: "half" } = { method: req.method, headers, redirect: "manual", signal: req.signal };
   if (!["GET", "HEAD"].includes(req.method)) {
     init.body = await req.arrayBuffer();

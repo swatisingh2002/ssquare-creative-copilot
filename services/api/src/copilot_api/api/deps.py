@@ -48,6 +48,13 @@ async def get_principal(request: Request, deps: AppDeps = Depends(get_deps)) -> 
     return Principal(u.id, u.studio_user_id, u.email, u.role, "web", frozenset(ALL_SCOPES), sess.id)
 
 
+def require_csrf_header(request: Request) -> None:
+    """For the sign-in endpoints, which run before there is a session: a cross-site form cannot set this header, so
+    another site cannot sign a visitor in (or out of their own account) behind their back."""
+    if request.headers.get(CSRF_HEADER) != CSRF_VALUE:
+        raise HTTPException(403, {"code": "csrf", "message": "Missing CSRF header."})
+
+
 def require_web(p: Principal = Depends(get_principal)) -> Principal:
     if p.caller != "web":
         raise HTTPException(403, {"code": "web_session_required", "message": "This action needs a signed-in user."})

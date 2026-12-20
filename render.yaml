@@ -2,6 +2,15 @@
 # PostgreSQL + pgvector is external (Neon free plan or any managed Postgres 15+ with pgvector);
 # paste its *direct* (non-pooled) connection string into DATABASE_URL when Render asks.
 # See docs/deployment.md. Values marked sync: false are entered in the Render dashboard, never committed.
+envVarGroups:
+  # Shared by both services: the web app's proxy signs the browser's IP with it, and the API trusts that IP only
+  # with the matching value. Render generates it once; it is never committed.
+  - name: ssquare-copilot-shared
+    envVars:
+      - key: PROXY_SHARED_SECRET
+        generateValue: true
+      - key: TRUSTED_PROXY_HOPS
+        value: "2"             # Cloudflare + Render in front of each service; verify on staging (docs/deployment.md)
 services:
   - type: web
     name: ssquare-copilot-api
@@ -11,6 +20,7 @@ services:
     dockerContext: .
     healthCheckPath: /health/ready
     envVars:
+      - fromGroup: ssquare-copilot-shared
       - key: APP_ENV
         value: production
       - key: DATABASE_URL
@@ -41,5 +51,6 @@ services:
     dockerContext: .
     healthCheckPath: /login
     envVars:
+      - fromGroup: ssquare-copilot-shared
       - key: API_INTERNAL_URL
         sync: false            # the API service's https URL, e.g. https://ssquare-copilot-api.onrender.com
