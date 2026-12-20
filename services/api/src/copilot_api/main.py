@@ -42,7 +42,10 @@ def create_app(settings: Settings | None = None, deps: AppDeps | None = None) ->
         configure_tracing("ssquare-copilot-api", settings.otel_exporter_otlp_endpoint, settings.otel_console,
                           in_memory=settings.app_env == "test", headers=headers)
         d = deps or build_deps(settings)
+        # check= tests a connection before lending it out, so the checkpointer survives a serverless database
+        # (such as Neon) suspending its compute and closing idle connections.
         pool = AsyncConnectionPool(conninfo=settings.psycopg_url, max_size=10, open=False,
+                                   check=AsyncConnectionPool.check_connection, max_idle=300,
                                    kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row})
         await pool.open()
         checkpointer = AsyncPostgresSaver(pool)
