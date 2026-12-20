@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { GOA, register, startRequest } from "./helpers";
+import { GOA, register, startRequest, waitForRunStatus } from "./helpers";
 
 test("complete workflow: request → brief → retrieval → plan → quality → approval → mock draft → handoff", async ({ page }) => {
   await register(page);
   await startRequest(page, GOA);
   const timeline = page.getByTestId("timeline");
   await expect(timeline).toContainText("Brief Agent started");
+  // The server state first, then the page: a failed run stops here with its error instead of a missing card.
+  await waitForRunStatus(page, "awaiting_approval");
   await expect(page.getByTestId("approval-card")).toBeVisible({ timeout: 30_000 });
   for (const agent of ["Template RAG Agent started", "Design Agent started", "Content Agent started", "Quality Agent started", "Paused for approval"]) {
     await expect(timeline).toContainText(agent);
@@ -24,12 +26,16 @@ test("complete workflow: request → brief → retrieval → plan → quality �
   expect((await before.json()).projects).toHaveLength(0);
 
   await page.getByRole("button", { name: "Approve and create draft" }).click();
+  const done = await waitForRunStatus(page, "completed");
   const handoff = page.getByTestId("handoff-card");
   await expect(handoff).toBeVisible({ timeout: 30_000 });
   await expect(handoff).toContainText("Mock ssquare studio");
   const ref = (await page.getByTestId("project-ref").textContent())!;
-  expect(ref).toMatch(/^mock_prj_/);
+  expect(ref).toMatch(/^mock_prj_[0-9a-f]{16}$/);
+  // The id the page shows is the one the studio stored, character for character.
+  expect(ref).toBe((done.result as { project_id: string }).project_id);
   await expect(timeline).toContainText("create_project_draft completed");
+  await expect(timeline).toContainText("Workflow completed");
 
   await page.getByRole("button", { name: "View draft" }).click();
   await expect(page.getByTestId("project-detail-ref")).toHaveText(ref);

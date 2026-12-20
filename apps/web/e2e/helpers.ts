@@ -28,3 +28,27 @@ export async function startRequest(page: Page, text = GOA) {
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page).toHaveURL(/\/copilot\/[0-9a-f-]+$/);
 }
+
+type RunSummary = { status: string; current_node: string | null; error: string | null; result: Record<string, unknown> | null };
+
+/**
+ * Waits until the conversation's latest run reaches `wanted`, read from the API rather than the page. A failed run
+ * stops the wait at once with the step and error, so a broken workflow is never reported as a slow one; a run that is
+ * still going when the time is up reports the step it was on.
+ */
+export async function waitForRunStatus(page: Page, wanted: string, timeout = 30_000): Promise<RunSummary> {
+  const conversationId = new URL(page.url()).pathname.split("/").at(-1);
+  const deadline = Date.now() + timeout;
+  let last: RunSummary | undefined;
+  for (;;) {
+    const res = await page.request.get(`/api/v1/conversations/${conversationId}/runs`);
+    expect(res.ok(), `listing runs returned HTTP ${res.status()}`).toBeTruthy();
+    last = ((await res.json()) as RunSummary[]).at(-1);
+    if (last?.status === wanted) return last;
+    if (last?.status === "failed") throw new Error(`Workflow failed at "${last.current_node}": ${last.error}`);
+    if (Date.now() > deadline) {
+      throw new Error(`Workflow still "${last?.status ?? "not started"}" at "${last?.current_node}" after ${timeout} ms; expected "${wanted}"`);
+    }
+    await page.waitForTimeout(250);
+  }
+}
