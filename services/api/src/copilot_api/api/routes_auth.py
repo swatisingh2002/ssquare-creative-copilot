@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hmac
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -13,14 +14,25 @@ from ..deps import AppDeps
 from ..guardrails.limits import usage_today
 from ..schemas.api import LoginIn, RegisterIn, UserOut, UserSettingsIn
 from ..services.audit import audit
-from .deps import SESSION_COOKIE, get_deps, get_principal, require_web
+from .deps import SESSION_COOKIE, get_deps, get_principal, require_csrf_header, require_web
 
 router = APIRouter(prefix="/api/v1", tags=["auth"])
 
 
 def _client_ip(request: Request) -> str:
-    return (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or
-            (request.client.host if request.client else "unknown"))
+    """The caller's IP for per-IP limits. Never the leftmost X-Forwarded-For entry, which the caller can forge."""
+    settings = request.app.state.deps.settings
+    secret = settings.proxy_shared_secret.get_secret_value() if settings.proxy_shared_secret else ""
+    sent = request.headers.get("x-copilot-proxy-secret", "")
+    if secret and sent and hmac.compare_digest(sent, secret):
+        ip = request.headers.get("x-copilot-client-ip", "").strip()
+        if ip:
+            return ip
+    hops = settings.trusted_proxy_hops
+    parts = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    if hops and len(parts) >= hops:
+        return parts[-hops]
+    return request.client.host if request.client else "unknown"
 
 
 async def _start_session(deps: AppDeps, user: User, request: Request, response: Response,
@@ -36,7 +48,7 @@ async def _start_session(deps: AppDeps, user: User, request: Request, response: 
                         max_age=ttl * 3600, path="/")
 
 
-@router.post("/auth/register", response_model=UserOut, status_code=201)
+@router.post("/auth/register", response_model=UserOut, status_code=201, dependencies=[Depends(require_csrf_header)])
 async def register(body: RegisterIn, request: Request, response: Response, deps: AppDeps = Depends(get_deps)):
     if not deps.settings.allow_registration:
         raise HTTPException(403, {"code": "registration_closed", "message": "Registration is closed; use a demo account."})
@@ -57,7 +69,7 @@ async def register(body: RegisterIn, request: Request, response: Response, deps:
     return u
 
 
-@router.post("/auth/guest", response_model=UserOut, status_code=201)
+@router.post("/auth/guest", response_model=UserOut, status_code=201, dependencies=[Depends(require_csrf_header)])
 async def guest(request: Request, response: Response, deps: AppDeps = Depends(get_deps)):
     """Start a private demo session with a throwaway account (deleted after GUEST_TTL_HOURS)."""
     from ..services.guests import create_guest, purge_expired_guests
@@ -73,7 +85,7 @@ async def guest(request: Request, response: Response, deps: AppDeps = Depends(ge
     return u
 
 
-@router.post("/auth/login", response_model=UserOut)
+@router.post("/auth/login", response_model=UserOut, dependencies=[Depends(require_csrf_header)])
 async def login(body: LoginIn, request: Request, response: Response, deps: AppDeps = Depends(get_deps)):
     ok, retry = deps.limiter.check(f"login:{_client_ip(request)}", 10, 60)
     if not ok:

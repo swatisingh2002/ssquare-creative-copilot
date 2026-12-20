@@ -112,3 +112,45 @@ async def test_guest_sessions_are_private_and_expire(client: httpx.AsyncClient):
                         .values(created_at=User.created_at - timedelta(hours=25)))
     assert await purge_expired_guests(deps) == 2
     assert (await client.get("/api/v1/me")).status_code == 401
+
+
+async def test_per_ip_limits_ignore_forged_forwarded_for():
+    """A caller cannot dodge the per-IP guest limit by writing its own X-Forwarded-For entries."""
+    from .conftest import make_settings
+
+    async with make_client(make_settings(guests_per_hour_per_ip=2, trusted_proxy_hops=1)) as c:
+        codes = []
+        for i in range(3):
+            r = await c.post("/api/v1/auth/guest", headers={"x-forwarded-for": f"6.6.6.{i}, 203.0.113.7"})
+            codes.append(r.status_code)
+            c.cookies.clear()
+        assert codes == [201, 201, 429]
+
+
+async def test_proxy_client_ip_needs_the_shared_secret():
+    from .conftest import make_settings
+
+    secret = "s" * 40
+    async with make_client(make_settings(guests_per_hour_per_ip=1, proxy_shared_secret=secret)) as c:
+        forged = {"x-copilot-client-ip": "198.51.100.1", "x-copilot-proxy-secret": "wrong"}
+        assert (await c.post("/api/v1/auth/guest", headers=forged)).status_code == 201
+        c.cookies.clear()
+        # The forged header was ignored, so this caller is still counted by its own address.
+        assert (await c.post("/api/v1/auth/guest", headers={**forged, "x-copilot-client-ip": "198.51.100.2"})
+                ).status_code == 429
+        c.cookies.clear()
+        good = {"x-copilot-client-ip": "198.51.100.3", "x-copilot-proxy-secret": secret}
+        assert (await c.post("/api/v1/auth/guest", headers=good)).status_code == 201
+
+
+async def test_sign_in_endpoints_require_the_csrf_header():
+    """Another site's form cannot start a session for a visitor: sign-in needs the header a form cannot set."""
+    async with make_client() as c:
+        bare = httpx.AsyncClient(transport=c._transport, base_url="http://test")
+        async with bare:
+            assert (await bare.post("/api/v1/auth/guest")).status_code == 403
+            assert (await bare.post("/api/v1/auth/login", json={"email": "demo@ssquare.studio",
+                                                                "password": "copilot-demo-2026"})).status_code == 403
+            assert (await bare.post("/api/v1/auth/register", json={"email": "x@example.com", "password": "a" * 12,
+                                                                   "display_name": "X"})).status_code == 403
+        assert (await c.post("/api/v1/auth/guest")).status_code == 201

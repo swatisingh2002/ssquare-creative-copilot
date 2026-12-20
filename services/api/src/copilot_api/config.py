@@ -52,6 +52,12 @@ class Settings(BaseSettings):
     guest_ttl_hours: int = Field(default=24, ge=1, le=168)
     guests_per_hour_per_ip: int = 10
     registrations_per_hour_per_ip: int = 5
+    # Client IP for the per-IP limits above (login, guest, registration). X-Forwarded-For entries written by the
+    # caller cannot be trusted, so the API takes the entry appended by its own load balancer: TRUSTED_PROXY_HOPS
+    # counts those trusted proxies from the right (0 = use the TCP peer). The web app's proxy sends the browser's
+    # IP in X-Copilot-Client-IP, which the API accepts only with the matching PROXY_SHARED_SECRET.
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
+    proxy_shared_secret: SecretStr | None = None
 
     # Observability
     otel_exporter_otlp_endpoint: str | None = None
@@ -67,6 +73,13 @@ class Settings(BaseSettings):
         if self.llm_provider == "openai" or self.embedding_provider == "openai":
             if not self.openai_api_key or not self.openai_api_key.get_secret_value().strip():
                 raise ValueError("LLM_PROVIDER/EMBEDDING_PROVIDER=openai requires OPENAI_API_KEY")
+        from .llm.pricing import PRICES_PER_M
+
+        # An unpriced model would count as free, so the daily cost budget would never stop it.
+        if self.llm_provider == "openai" and self.openai_model not in PRICES_PER_M:
+            raise ValueError(f"OPENAI_MODEL={self.openai_model} has no price in llm/pricing.py; add it first")
+        if self.embedding_provider == "openai" and self.openai_embedding_model not in PRICES_PER_M:
+            raise ValueError(f"OPENAI_EMBEDDING_MODEL={self.openai_embedding_model} has no price in llm/pricing.py")
         if self.ssquare_adapter == "api" and not self.ssquare_api_base_url:
             raise ValueError("SSQUARE_ADAPTER=api requires SSQUARE_API_BASE_URL")
         if self.app_env == "production":
@@ -77,6 +90,9 @@ class Settings(BaseSettings):
                 raise ValueError("production requires COOKIE_SECURE=true")
             if any(o == "*" for o in self.cors_origins):
                 raise ValueError("production CORS origins must be explicit")
+            proxy_secret = self.proxy_shared_secret.get_secret_value() if self.proxy_shared_secret else ""
+            if proxy_secret and len(proxy_secret) < 32:
+                raise ValueError("PROXY_SHARED_SECRET must be at least 32 characters")
         return self
 
     @property

@@ -19,7 +19,7 @@ def main() -> None:
 
         from .main import create_app
 
-        uvicorn.run(create_app(), host=args.host, port=args.port, proxy_headers=True, forwarded_allow_ips="*")
+        uvicorn.run(create_app(), host=args.host, port=args.port, proxy_headers=False)
     elif args.cmd == "index":
         asyncio.run(_index())
 
