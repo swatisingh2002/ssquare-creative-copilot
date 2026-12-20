@@ -29,12 +29,20 @@ export async function startRequest(page: Page, text = GOA) {
   await expect(page).toHaveURL(/\/copilot\/[0-9a-f-]+$/);
 }
 
-type RunSummary = { status: string; current_node: string | null; error: string | null; result: Record<string, unknown> | null };
+export type RunSummary = {
+  id: string;
+  status: string;
+  current_node: string | null;
+  error: string | null;
+  result: Record<string, unknown> | null;
+};
+
+const TERMINAL_RUN_STATUSES = new Set(["completed", "failed", "rejected", "cancelled"]);
 
 /**
  * Waits until the conversation's latest run reaches `wanted`, read from the API rather than the page. A failed run
- * stops the wait at once with the step and error, so a broken workflow is never reported as a slow one; a run that is
- * still going when the time is up reports the step it was on.
+ * (or any other unexpected terminal status) stops the wait at once with the step and error, so a broken workflow is
+ * never reported as a slow one; a run that is still going when the time is up reports the step it was on.
  */
 export async function waitForRunStatus(page: Page, wanted: string, timeout = 30_000): Promise<RunSummary> {
   const conversationId = new URL(page.url()).pathname.split("/").at(-1);
@@ -46,9 +54,19 @@ export async function waitForRunStatus(page: Page, wanted: string, timeout = 30_
     last = ((await res.json()) as RunSummary[]).at(-1);
     if (last?.status === wanted) return last;
     if (last?.status === "failed") throw new Error(`Workflow failed at "${last.current_node}": ${last.error}`);
+    if (last && TERMINAL_RUN_STATUSES.has(last.status)) {
+      throw new Error(`Workflow ended in unexpected status "${last.status}" at "${last.current_node}"; expected "${wanted}"`);
+    }
     if (Date.now() > deadline) {
       throw new Error(`Workflow still "${last?.status ?? "not started"}" at "${last?.current_node}" after ${timeout} ms; expected "${wanted}"`);
     }
     await page.waitForTimeout(250);
   }
+}
+
+/** Fetches the server-side persisted event history for a run to cross-check UI timeline replay. */
+export async function getRunEventHistory(page: Page, runId: string): Promise<{ seq: number; id: string; type: string }[]> {
+  const res = await page.request.get(`/api/v1/runs/${runId}/events/history`);
+  expect(res.ok(), `fetching event history returned HTTP ${res.status()}`).toBeTruthy();
+  return (await res.json()) as { seq: number; id: string; type: string }[];
 }

@@ -7,10 +7,13 @@ import { defineConfig, devices } from "@playwright/test";
 const API_PORT = 8100;
 const WEB_PORT = 3100;
 const root = "../..";
-const db = process.env.E2E_DATABASE_URL ?? "postgresql+psycopg://copilot:copilot@localhost:5432/copilot_e2e";
+const venvBin = process.platform === "win32" ? "../../.venv/Scripts" : "../../.venv/bin";
+// Use 127.0.0.1 rather than localhost to avoid dual-stack IPv6 fallback stalls on cold DB pool connections.
+const db = process.env.E2E_DATABASE_URL ?? "postgresql+psycopg://copilot:copilot@127.0.0.1:5432/copilot_e2e";
 
 export default defineConfig({
   testDir: "e2e",
+  globalSetup: "./e2e/global-setup.ts",
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,
@@ -20,7 +23,7 @@ export default defineConfig({
   projects: [{ name: "chrome", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL ?? "chrome", viewport: { width: 1440, height: 1000 } } }],
   webServer: [
     {
-      command: `cd ${root}/services/api && ../../.venv/bin/alembic upgrade head && ../../.venv/bin/copilot-api serve --port ${API_PORT}`,
+      command: `cd ${root}/services/api && ${venvBin}/alembic upgrade head && ${venvBin}/copilot-api serve --port ${API_PORT}`,
       url: `http://127.0.0.1:${API_PORT}/health/ready`,
       env: { APP_ENV: "test", DATABASE_URL: db, RATE_LIMIT_PER_MINUTE: "500", WORKFLOW_RATE_LIMIT_PER_HOUR: "500", MAX_CONCURRENT_WORKFLOWS_PER_USER: "5", REGISTRATIONS_PER_HOUR_PER_IP: "500", LOG_LEVEL: "WARNING" },
       reuseExistingServer: false,

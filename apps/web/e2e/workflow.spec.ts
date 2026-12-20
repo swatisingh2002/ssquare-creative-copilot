@@ -1,17 +1,26 @@
 import { expect, test } from "@playwright/test";
-import { GOA, register, startRequest, waitForRunStatus } from "./helpers";
+import { getRunEventHistory, GOA, register, startRequest, waitForRunStatus } from "./helpers";
 
 test("complete workflow: request → brief → retrieval → plan → quality → approval → mock draft → handoff", async ({ page }) => {
+  const abortedStreams: string[] = [];
+  page.on("requestfailed", (req) => {
+    if (/\/api\/v1\/runs\/[^/]+\/events$/.test(req.url()) && req.failure()?.errorText === "net::ERR_ABORTED") {
+      abortedStreams.push(req.url());
+    }
+  });
+
   await register(page);
   await startRequest(page, GOA);
   const timeline = page.getByTestId("timeline");
-  await expect(timeline).toContainText("Brief Agent started");
-  // The server state first, then the page: a failed run stops here with its error instead of a missing card.
-  await waitForRunStatus(page, "awaiting_approval");
+  // Wait for the server state first so a cold-start failure reports the backend step/error
+  // instead of timing out Playwright's default 5s assertion on the first timeline item.
+  const paused = await waitForRunStatus(page, "awaiting_approval");
   await expect(page.getByTestId("approval-card")).toBeVisible({ timeout: 30_000 });
-  for (const agent of ["Template RAG Agent started", "Design Agent started", "Content Agent started", "Quality Agent started", "Paused for approval"]) {
+  for (const agent of ["Brief Agent started", "Template RAG Agent started", "Design Agent started", "Content Agent started", "Quality Agent started", "Paused for approval"]) {
     await expect(timeline).toContainText(agent);
   }
+  const pausedEvents = await getRunEventHistory(page, paused.id);
+  await expect(timeline.locator("li")).toHaveCount(pausedEvents.length);
   await expect(page.getByTestId("approval-card")).toContainText("7-page draft");
   await expect(page.getByTestId("approval-card")).toContainText("Quality passed");
   await page.getByRole("tab", { name: "Brief" }).click();
@@ -36,6 +45,9 @@ test("complete workflow: request → brief → retrieval → plan → quality �
   expect(ref).toBe((done.result as { project_id: string }).project_id);
   await expect(timeline).toContainText("create_project_draft completed");
   await expect(timeline).toContainText("Workflow completed");
+  const doneEvents = await getRunEventHistory(page, done.id);
+  await expect(timeline.locator("li")).toHaveCount(doneEvents.length);
+  expect(abortedStreams).toHaveLength(0);
 
   await page.getByRole("button", { name: "View draft" }).click();
   await expect(page.getByTestId("project-detail-ref")).toHaveText(ref);
@@ -113,8 +125,59 @@ test("stream reconnects after the connection drops", async ({ page }) => {
     return route.continue();
   });
   await startRequest(page);
+  const paused = await waitForRunStatus(page, "awaiting_approval");
   await expect(page.getByTestId("approval-card")).toBeVisible({ timeout: 30_000 });
   expect(dropped).toBe(2);
+  const events = await getRunEventHistory(page, paused.id);
+  await expect(page.getByTestId("timeline").locator("li")).toHaveCount(events.length);
+});
+
+test("stream reconnects mid-workflow with Last-Event-ID and replays timeline without duplicates", async ({ page }) => {
+  await register(page);
+  let attempts = 0;
+  let droppedAfterId: string | undefined;
+  let reconnectedWithId: string | undefined;
+
+  await page.route(/\/api\/v1\/runs\/([^/]+)\/events$/, async (route) => {
+    attempts += 1;
+    if (attempts === 1) {
+      const match = route.request().url().match(/\/api\/v1\/runs\/([^/]+)\/events$/);
+      const runId = match![1]!;
+      // Wait for real persisted events, then return only the first 4 frames without `event: end`
+      // to simulate a mid-stream drop before approval.
+      let history: { seq: number; id: string; type: string }[] = [];
+      for (let i = 0; i < 60 && history.length < 4; i += 1) {
+        history = await getRunEventHistory(page, runId);
+        if (history.length < 4) await page.waitForTimeout(100);
+      }
+      expect(history.length).toBeGreaterThanOrEqual(4);
+      const prefix = history.slice(0, 4);
+      droppedAfterId = prefix.at(-1)!.id;
+      const body = prefix.map((ev) => `id: ${ev.id}\nevent: ${ev.type}\ndata: ${JSON.stringify(ev)}\n\n`).join("");
+      return route.fulfill({
+        status: 200,
+        contentType: "text/event-stream",
+        body,
+      });
+    }
+    if (attempts === 2) {
+      reconnectedWithId = route.request().headers()["last-event-id"];
+    }
+    return route.continue();
+  });
+
+  await startRequest(page);
+  const paused = await waitForRunStatus(page, "awaiting_approval");
+  await expect(page.getByTestId("approval-card")).toBeVisible({ timeout: 30_000 });
+  expect(attempts).toBeGreaterThanOrEqual(2);
+  expect(droppedAfterId).toBe(`${paused.id}:4`);
+  expect(reconnectedWithId).toBe(droppedAfterId);
+  const timeline = page.getByTestId("timeline");
+  for (const agent of ["Brief Agent started", "Template RAG Agent started", "Design Agent started", "Content Agent started", "Quality Agent started", "Paused for approval"]) {
+    await expect(timeline).toContainText(agent);
+  }
+  const events = await getRunEventHistory(page, paused.id);
+  await expect(timeline.locator("li")).toHaveCount(events.length);
 });
 
 test("failure shows a retry that resumes from the checkpoint", async ({ page }) => {
