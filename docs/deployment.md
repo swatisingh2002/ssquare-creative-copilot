@@ -8,7 +8,7 @@ up db`, which listens on `localhost:5433`).
 
 ```bash
 cp .env.example .env                       # local-only values; never commit a real .env
-uv sync                                    # Python workspace (API, adapter, MCP server)
+uv sync --all-packages                     # Python workspace (API, adapter, MCP server)
 pnpm install                               # web app and contracts
 createdb copilot && psql -d copilot -c 'create extension if not exists vector'
 cd services/api && uv run alembic upgrade head && uv run copilot-api serve --port 8000   # API
